@@ -4,6 +4,7 @@ backend:
   name: github
   repo: REPLACE_WITH_OWNER/REPLACE_WITH_REPO
   branch: main
+  client_id: REPLACE_WITH_GITHUB_CLIENT_ID
   commit_messages:
     create: 'Добавлено: {{collection}} «{{slug}}»'
     update: 'Обновлено: {{collection}} «{{slug}}»'
