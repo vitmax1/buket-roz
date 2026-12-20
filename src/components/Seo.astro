@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { absoluteUrl, site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -11,16 +11,16 @@ interface Props {
 
 const {
   title,
-  description = site.description,
+  description = site.seoDescription,
   type = 'website',
   noindex = false,
   schema = [],
 } = Astro.props;
 
-const pageTitle = title ? `${title} — ${site.name}` : site.title;
+const pageTitle = title ? `${title} — ${site.name}` : site.seoTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const url = canonical;
-const image = `${site.url}/images/bouquet.svg`;
+const image = absoluteUrl(site.ogImage);
 
 const graph = {
   '@context': 'https://schema.org',
@@ -37,9 +37,9 @@ const graph = {
       description: site.description,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'ул. Ленина, 1',
-        addressLocality: 'Омск',
-        addressRegion: 'Омская область',
+        streetAddress: site.streetAddress,
+        addressLocality: site.city,
+        addressRegion: site.region,
         addressCountry: 'RU',
       },
       geo: {
@@ -49,14 +49,14 @@ const graph = {
       },
       areaServed: {
         '@type': 'City',
-        name: 'Омск',
+        name: site.city,
         containedInPlace: {
           '@type': 'AdministrativeArea',
-          name: 'Омская область',
+          name: site.region,
         },
       },
-      openingHours: 'Mo-Su 09:00-21:00',
-      priceRange: '₽₽',
+      openingHours: site.openingHours,
+      priceRange: site.priceRange,
       sameAs: [site.telegram, site.whatsapp],
     },
     {

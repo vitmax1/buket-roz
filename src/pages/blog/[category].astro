@@ -25,7 +25,11 @@ const crumbs = breadcrumbs([
 ]);
 ---
 
-<Base title={category.name} description={category.description} schema={crumbs}>
+<Base
+  title={category.seoTitle ?? category.name}
+  description={category.seoDescription ?? category.description}
+  schema={crumbs}
+>
   <div class="container breadcrumbs">
     <a href="/">Главная</a><span>/</span><a href="/blog/">Блог</a><span>/</span>{category.name}
   </div>

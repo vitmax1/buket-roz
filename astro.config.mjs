@@ -1,11 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// ЗАМЕНИТЕ на реальный домен перед деплоем
-export const SITE_URL = 'https://cvetyomsk.ru';
+// Домен и остальные SEO-настройки правятся в админке → src/data/site.json
+const siteData = JSON.parse(
+  readFileSync(new URL('./src/data/site.json', import.meta.url), 'utf8'),
+);
 
 export default defineConfig({
-  site: SITE_URL,
+  site: siteData.siteUrl,
   output: 'static',
   compressHTML: true,
   build: {

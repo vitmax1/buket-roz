@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { postCategories, categoryName, formatDate } from '../../../data/site';
+import { postCategories, categoryName, formatDate, site } from '../../../data/site';
 import { articleSchema, breadcrumbs } from '../../../lib/schema';
 
 export async function getStaticPaths() {
@@ -38,7 +38,7 @@ const crumbs = breadcrumbs([
         <h1>{entry.data.title}</h1>
         <p class="lead" style="font-size:1.1rem;color:var(--muted)">{entry.data.description}</p>
         <img
-          src="/images/bouquet.svg"
+          src={site.ogImage}
           alt={entry.data.title}
           width="600"
           height="450"

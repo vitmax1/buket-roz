@@ -2,7 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BouquetCard from '../components/BouquetCard.astro';
-import { bouquetCategories, site } from '../data/site';
+import { absoluteUrl, bouquetCategories, site } from '../data/site';
 
 const bouquets: CollectionEntry<'bouquets'>[] = await getCollection('bouquets');
 const featured = bouquets.filter((b) => b.data.featured).slice(0, 4);
@@ -21,7 +21,7 @@ const itemList = {
       '@type': 'Product',
       name: b.data.title,
       description: b.data.description,
-      image: `${site.url}/images/bouquet.svg`,
+      image: absoluteUrl(site.ogImage),
       offers: {
         '@type': 'Offer',
         price: b.data.price,
@@ -50,7 +50,7 @@ const itemList = {
         <p class="hero-note">Самовывоз бесплатно · Работаем ежедневно, 09:00–21:00</p>
       </div>
       <div class="hero-figure">
-        <img src="/images/bouquet.svg" alt="Букет свежих роз" width="600" height="660" />
+        <img src={site.ogImage} alt={`Букет от ${site.name}`} width="600" height="660" />
         <span class="hero-badge">Доставка в день заказа</span>
       </div>
     </div>

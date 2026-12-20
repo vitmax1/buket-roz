@@ -1,0 +1,139 @@
+# Шаблон админки. Генерируется в public/admin/config.yml скриптом scripts/copy-decap.mjs.
+# Репозиторий и Client ID можно задать переменными окружения GITHUB_REPO и GITHUB_CLIENT_ID.
+backend:
+  name: github
+  repo: __REPO__
+  branch: main
+  client_id: __CLIENT_ID__
+  commit_messages:
+    create: 'Добавлено: {{collection}} «{{slug}}»'
+    update: 'Обновлено: {{collection}} «{{slug}}»'
+    delete: 'Удалено: {{collection}} «{{slug}}»'
+    uploadMedia: 'Загружено изображение: {{path}}'
+    deleteMedia: 'Удалено изображение: {{path}}'
+
+# local_backend: true
+
+site_url: __SITE_URL__
+display_url: __SITE_URL__
+logo_url: /favicon.svg
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: bouquets
+    label: Букеты
+    folder: src/content/bouquets
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} — {{price}} ₽'
+    fields:
+      - { label: 'Название', name: 'title', widget: 'string' }
+      - { label: 'Короткое описание', name: 'description', widget: 'text' }
+      - label: 'Категория'
+        name: 'category'
+        widget: 'select'
+        options:
+          - { label: 'На каждый день', value: 'kazhdyy-den' }
+          - { label: 'Розы', value: 'rozy' }
+          - { label: 'Свадебные', value: 'svadebnye' }
+          - { label: 'Полевые', value: 'polevye' }
+          - { label: 'Экзотика', value: 'eksotika' }
+      - { label: 'Цена, ₽', name: 'price', widget: 'number', valueType: 'int', min: 0 }
+      - { label: 'Старая цена, ₽', name: 'oldPrice', widget: 'number', valueType: 'int', min: 0, required: false }
+      - { label: 'Оттенок изображения (0–360)', name: 'hue', widget: 'number', valueType: 'int', min: 0, max: 360, default: 0 }
+      - { label: 'Плашка (например, «Хит»)', name: 'badge', widget: 'string', required: false }
+      - { label: 'Показывать на главной', name: 'featured', widget: 'boolean', default: false }
+      - { label: 'Описание на странице букета', name: 'body', widget: 'markdown', required: false }
+
+  - name: posts
+    label: Статьи блога
+    folder: src/content/posts
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    fields:
+      - { label: 'Заголовок', name: 'title', widget: 'string' }
+      - { label: 'Описание для поисковиков', name: 'description', widget: 'text' }
+      - label: 'Категория'
+        name: 'category'
+        widget: 'select'
+        options:
+          - { label: 'Советы', value: 'sovety' }
+          - { label: 'Уход за цветами', value: 'ukhod' }
+          - { label: 'Доставка', value: 'dostavka' }
+          - { label: 'Новости', value: 'novosti' }
+      - { label: 'Дата публикации', name: 'pubDate', widget: 'datetime', dateFormat: 'YYYY-MM-DD' }
+      - { label: 'Оттенок изображения (0–360)', name: 'hue', widget: 'number', valueType: 'int', min: 0, max: 360, default: 0 }
+      - { label: 'Текст статьи', name: 'body', widget: 'markdown' }
+
+  - name: settings
+    label: Настройки сайта
+    files:
+      - name: site
+        label: SEO и контакты
+        file: src/data/site.json
+        fields:
+          # SEO
+          - { label: 'Название магазина', name: 'name', widget: 'string' }
+          - { label: 'Юридическое название', name: 'legalName', widget: 'string' }
+          - { label: 'Домен (https://…)', name: 'siteUrl', widget: 'string' }
+          - { label: 'Заголовок главной', name: 'seoTitle', widget: 'string' }
+          - { label: 'Описание главной для поисковиков', name: 'seoDescription', widget: 'text' }
+          - { label: 'Короткое описание (подвал, Organization)', name: 'description', widget: 'text' }
+          - { label: 'Город', name: 'city', widget: 'string' }
+          - { label: 'Регион', name: 'region', widget: 'string' }
+          - { label: 'Улица и дом', name: 'streetAddress', widget: 'string' }
+          - { label: 'Широта', name: 'latitude', widget: 'number', valueType: 'float' }
+          - { label: 'Долгота', name: 'longitude', widget: 'number', valueType: 'float' }
+          - { label: 'Часы для микроразметки (Mo-Su 09:00-21:00)', name: 'openingHours', widget: 'string' }
+          - { label: 'Ценовой диапазон', name: 'priceRange', widget: 'string' }
+          - { label: 'Картинка для соцсетей (/images/…)', name: 'ogImage', widget: 'string' }
+          - { label: 'SEO-заголовок каталога', name: 'catalogSeoTitle', widget: 'string' }
+          - { label: 'SEO-описание каталога', name: 'catalogSeoDescription', widget: 'text' }
+          - { label: 'SEO-заголовок блога', name: 'blogSeoTitle', widget: 'string' }
+          - { label: 'SEO-описание блога', name: 'blogSeoDescription', widget: 'text' }
+          - { label: 'SEO-заголовок контактов', name: 'contactsSeoTitle', widget: 'string' }
+          - { label: 'SEO-описание контактов', name: 'contactsSeoDescription', widget: 'text' }
+          - { label: 'SEO-заголовок политики', name: 'privacySeoTitle', widget: 'string' }
+          - { label: 'SEO-описание политики', name: 'privacySeoDescription', widget: 'text' }
+          # Контакты
+          - { label: 'Телефон (для ссылки tel:)', name: 'phone', widget: 'string' }
+          - { label: 'Телефон (как выводить)', name: 'phoneDisplay', widget: 'string' }
+          - { label: 'Номер WhatsApp (без +)', name: 'whatsappNumber', widget: 'string' }
+          - { label: 'E-mail', name: 'email', widget: 'string' }
+          - { label: 'Ссылка Telegram', name: 'telegram', widget: 'string' }
+          - { label: 'Ссылка WhatsApp', name: 'whatsapp', widget: 'string' }
+          - { label: 'Адрес одной строкой', name: 'address', widget: 'string' }
+          - { label: 'Ссылка на карту', name: 'mapUrl', widget: 'string' }
+          - { label: 'Часы работы (для сайта)', name: 'hours', widget: 'string' }
+          - { label: 'Условия доставки', name: 'delivery', widget: 'text' }
+          - { label: 'Ключ Turnstile (пусто = выключить)', name: 'turnstileSiteKey', widget: 'string', required: false }
+
+      - name: bouquet-categories
+        label: Категории букетов
+        file: src/data/bouquet-categories.json
+        fields:
+          - label: Категории
+            name: categories
+            widget: list
+            fields:
+              - { label: 'Название', name: 'name', widget: 'string' }
+              - { label: 'Slug (латиницей)', name: 'slug', widget: 'string' }
+              - { label: 'Описание', name: 'description', widget: 'text' }
+              - { label: 'SEO-заголовок', name: 'seoTitle', widget: 'string' }
+              - { label: 'SEO-описание', name: 'seoDescription', widget: 'text' }
+
+      - name: post-categories
+        label: Категории блога
+        file: src/data/post-categories.json
+        fields:
+          - label: Категории
+            name: categories
+            widget: list
+            fields:
+              - { label: 'Название', name: 'name', widget: 'string' }
+              - { label: 'Slug (латиницей)', name: 'slug', widget: 'string' }
+              - { label: 'Описание', name: 'description', widget: 'text' }
+              - { label: 'SEO-заголовок', name: 'seoTitle', widget: 'string' }
+              - { label: 'SEO-описание', name: 'seoDescription', widget: 'text' }

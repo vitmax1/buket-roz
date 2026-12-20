@@ -2,7 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import BouquetCard from '../../components/BouquetCard.astro';
-import { bouquetCategories, categoryName } from '../../data/site';
+import { bouquetCategories, categoryName, site } from '../../data/site';
 import { breadcrumbs } from '../../lib/schema';
 
 const allBouquets: CollectionEntry<'bouquets'>[] = await getCollection('bouquets');
@@ -11,8 +11,8 @@ const crumbs = breadcrumbs([{ name: 'Главная', url: '/' }, { name: 'Ка�
 ---
 
 <Base
-  title="Каталог букетов в Омске"
-  description="Букеты из свежих цветов в Омске: на каждый день, розы, свадебные, полевые и экзотика. Цены, доставка и заказ через сайт."
+  title={site.catalogSeoTitle}
+  description={site.catalogSeoDescription}
   schema={crumbs}
 >
   <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Каталог</div>

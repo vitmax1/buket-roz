@@ -5,6 +5,5 @@ dist/
 .DS_Store
 *.log
 
-# Админка генерируется из decap-cms при сборке; в репозитории храним только конфиг
+# Админка (JS и config.yml) генерируется из src/admin/config.template.yml
 public/admin/*
-!public/admin/config.yml

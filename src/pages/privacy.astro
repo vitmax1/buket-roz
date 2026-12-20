@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="Политика конфиденциальности" description="Как мы обрабатываем персональные данные на сайте «Цветы Омск»">
+<Base title={site.privacySeoTitle} description={site.privacySeoDescription}>
   <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Политика конфиденциальности</div>
   <div class="container detail">
     <article class="prose">

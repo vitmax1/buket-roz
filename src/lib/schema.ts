@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import { site } from '../data/site';
+import { absoluteUrl, site } from '../data/site';
 
 type Crumb = { name: string; url: string };
 
@@ -22,7 +22,7 @@ export function productSchema(bouquet: CollectionEntry<'bouquets'>) {
     '@type': 'Product',
     name: bouquet.data.title,
     description: bouquet.data.description,
-    image: `${site.url}/images/bouquet.svg`,
+    image: absoluteUrl(site.ogImage),
     brand: { '@type': 'Brand', name: site.name },
     offers: {
       '@type': 'Offer',
@@ -43,7 +43,7 @@ export function articleSchema(post: CollectionEntry<'posts'>) {
     description: post.data.description,
     datePublished: post.data.pubDate.toISOString(),
     dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
-    image: `${site.url}/images/bouquet.svg`,
+    image: absoluteUrl(site.ogImage),
     inLanguage: 'ru-RU',
     author: { '@type': 'Organization', name: site.name },
     publisher: { '@id': `${site.url}/#organization` },

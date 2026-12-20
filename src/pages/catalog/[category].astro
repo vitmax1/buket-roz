@@ -27,8 +27,8 @@ const crumbs = breadcrumbs([
 ---
 
 <Base
-  title={`${category.name} — доставка в Омске`}
-  description={`${category.description} Букеты в Омске с доставкой и самовывозом. Заказ через сайт, Telegram или WhatsApp.`}
+  title={category.seoTitle ?? `${category.name} — доставка в Омске`}
+  description={category.seoDescription ?? category.description}
   schema={crumbs}
 >
   <div class="container breadcrumbs">

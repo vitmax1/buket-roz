@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { categoryName, bouquetCategories, formatPrice } from '../data/site';
+import { categoryName, bouquetCategories, formatPrice, site } from '../data/site';
 
 interface Props {
   bouquet: CollectionEntry<'bouquets'>;
@@ -17,7 +17,7 @@ const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
   <div class="card-media-wrap">
     <a class="card-media" href={href} aria-label={data.title}>
       <img
-        src="/images/bouquet.svg"
+        src={site.ogImage}
         alt={data.title}
         loading="lazy"
         width="600"

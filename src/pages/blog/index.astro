@@ -1,7 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { postCategories, formatDate } from '../../data/site';
+import { postCategories, formatDate, site } from '../../data/site';
 import { breadcrumbs } from '../../lib/schema';
 
 const allPosts: CollectionEntry<'posts'>[] = await getCollection('posts');
@@ -10,8 +10,8 @@ const crumbs = breadcrumbs([{ name: 'Главная', url: '/' }, { name: 'Бл�
 ---
 
 <Base
-  title="Блог о цветах"
-  description="Советы по выбору и уходу за букетами, статьи о доставке цветов в Омске и новости цветочного магазина «Цветы Омск»."
+  title={site.blogSeoTitle}
+  description={site.blogSeoDescription}
   schema={crumbs}
 >
   <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Блог</div>

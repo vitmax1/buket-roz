@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +26,16 @@ if (!bundle) {
   process.exit(0);
 }
 
+// Конфиг админки собирается из шаблона: домен берётся из site.json,
+// репозиторий и Client ID — из переменных окружения (или остаются заглушками).
+const site = JSON.parse(readFileSync(join(root, 'src', 'data', 'site.json'), 'utf8'));
+const template = readFileSync(join(root, 'src', 'admin', 'config.template.yml'), 'utf8');
+const config = template
+  .replaceAll('__SITE_URL__', site.siteUrl)
+  .replaceAll('__REPO__', process.env.GITHUB_REPO ?? 'REPLACE_WITH_OWNER/REPLACE_WITH_REPO')
+  .replaceAll('__CLIENT_ID__', process.env.GITHUB_CLIENT_ID ?? 'REPLACE_WITH_GITHUB_CLIENT_ID');
+writeFileSync(join(dest, 'config.yml'), config);
+
 writeFileSync(
   join(dest, 'index.html'),
   `<!doctype html>
@@ -34,7 +44,7 @@ writeFileSync(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Редакция — Цветы Омск</title>
+  <title>Редакция — ${site.name}</title>
   ${css ? `<link rel="stylesheet" href="${css}">` : ''}
 </head>
 <body>
@@ -44,4 +54,4 @@ writeFileSync(
 `,
 );
 
-console.log(`[decap] Админка скопирована в public/admin (${bundle}).`);
+console.log(`[decap] Админка скопирована в public/admin (${bundle}), конфиг создан из шаблона.`);
