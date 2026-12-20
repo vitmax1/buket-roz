@@ -1,0 +1,92 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  type = 'website',
+  noindex = false,
+  schema = [],
+} = Astro.props;
+
+const pageTitle = title ? `${title} — ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const url = canonical;
+const image = `${site.url}/images/bouquet.svg`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'LocalBusiness'],
+      '@id': `${site.url}/#organization`,
+      name: site.name,
+      legalName: site.legalName,
+      url: site.url,
+      telephone: site.phone,
+      email: site.email,
+      image,
+      description: site.description,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'ул. Ленина, 1',
+        addressLocality: 'Омск',
+        addressRegion: 'Омская область',
+        addressCountry: 'RU',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: site.latitude,
+        longitude: site.longitude,
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Омск',
+        containedInPlace: {
+          '@type': 'AdministrativeArea',
+          name: 'Омская область',
+        },
+      },
+      openingHours: 'Mo-Su 09:00-21:00',
+      priceRange: '₽₽',
+      sameAs: [site.telegram, site.whatsapp],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      inLanguage: 'ru-RU',
+      publisher: { '@id': `${site.url}/#organization` },
+    },
+  ],
+};
+
+const pageSchemas = Array.isArray(schema) ? schema : [schema];
+const scripts = [graph, ...pageSchemas];
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />
+
+{scripts.map((item) => (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />
+))}

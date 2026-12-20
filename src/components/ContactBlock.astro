@@ -1,0 +1,59 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  prefill?: string;
+}
+
+const { prefill = '' } = Astro.props;
+const error = Astro.url.searchParams.get('error');
+const page = Astro.url.pathname;
+---
+
+<div class="messenger-row">
+  <a class="btn btn-primary" href={site.telegram} target="_blank" rel="noopener noreferrer">✈ Написать в Telegram</a>
+  <a class="btn btn-outline" href={site.whatsapp} target="_blank" rel="noopener noreferrer">● Написать в WhatsApp</a>
+</div>
+
+<p style="margin:18px 0 12px;color:var(--muted)">Или оставьте заявку — мы перезвоним в течение 15 минут:</p>
+
+{error === '1' && <p class="form-error" role="alert">Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз или напишите в мессенджер.</p>}
+
+<form class="form" method="POST" action="/api/contact">
+  <label>
+    Ваше имя
+    <input type="text" name="name" required autocomplete="name" maxlength="100" />
+  </label>
+  <label>
+    Телефон
+    <input type="tel" name="phone" required autocomplete="tel" maxlength="30" placeholder="+7 (___) ___-__-__" />
+  </label>
+  <label>
+    Email <span class="form-hint">(необязательно)</span>
+    <input type="email" name="email" autocomplete="email" maxlength="120" />
+  </label>
+  <label>
+    Сообщение
+    <textarea name="message" required maxlength="2000">{prefill}</textarea>
+  </label>
+
+  <div class="honeypot" aria-hidden="true">
+    <label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  {site.turnstileSiteKey && (
+    <>
+      <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>
+    </>
+  )}
+
+  <label class="consent">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>Согласен на обработку персональных данных и с <a href="/privacy/">политикой конфиденциальности</a>.</span>
+  </label>
+
+  <input type="hidden" name="page" value={page} />
+  <button class="btn btn-primary" type="submit">Отправить заявку</button>
+  <p class="form-hint">Мы не передаём ваши данные третьим лицам. Ответ придёт в мессенджер или по телефону.</p>
+</form>

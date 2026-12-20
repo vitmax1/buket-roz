@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { site } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+
+const crumbs = breadcrumbs([{ name: 'Главная', url: '/' }, { name: 'Контакты', url: '/contacts/' }]);
+const contactPage = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Контакты',
+  url: `${site.url}/contacts/`,
+  mainEntity: { '@id': `${site.url}/#organization` },
+};
+---
+
+<Base
+  title="Контакты и доставка цветов в Омске"
+  description="Контакты магазина «Цветы Омск»: телефон, Telegram, WhatsApp, адрес и часы работы. Заказ букетов с доставкой по Омску."
+  schema={[contactPage, crumbs]}
+>
+  <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Контакты</div>
+  <div class="container page-intro">
+    <h1>Контакты и доставка</h1>
+    <p>Напишите нам удобным способом или оставьте заявку — мы ответим в течение 15 минут и поможем выбрать букет.</p>
+  </div>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container contact-grid">
+      <div>
+        <dl class="contact-info">
+          <dt>Телефон</dt>
+          <dd><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></dd>
+          <dt>E-mail</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>Адрес магазина</dt>
+          <dd><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">{site.address} — открыть на карте</a></dd>
+          <dt>Часы работы</dt>
+          <dd>{site.hours}</dd>
+        </dl>
+
+        <div id="delivery" style="margin-top:28px">
+          <h2 style="font-size:1.6rem">Доставка</h2>
+          <p>{site.delivery}</p>
+          <p class="form-hint">Работаем по всем районам Омска: Центральному, Ленинскому, Кировскому, Октябрьскому, Советскому и Кагановичском.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="font-size:1.6rem">Написать нам</h2>
+        <ContactBlock />
+      </div>
+    </div>
+  </section>
+</Base>
+
+{/* Статика не знает query-параметры на этапе сборки — подставляем название букета на клиенте */}
+<script is:inline>
+  const bouquet = new URLSearchParams(window.location.search).get('bouquet');
+  if (bouquet) {
+    const field = document.querySelector('textarea[name="message"]');
+    if (field && !field.value) {
+      field.value = `Здравствуйте! Хочу заказать букет «${bouquet}». Подскажите, пожалуйста, наличие и стоимость.`;
+    }
+  }
+</script>

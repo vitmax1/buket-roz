@@ -1,0 +1,45 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { postCategories, formatDate } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+
+const allPosts: CollectionEntry<'posts'>[] = await getCollection('posts');
+const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const crumbs = breadcrumbs([{ name: 'Главная', url: '/' }, { name: 'Блог', url: '/blog/' }]);
+---
+
+<Base
+  title="Блог о цветах"
+  description="Советы по выбору и уходу за букетами, статьи о доставке цветов в Омске и новости цветочного магазина «Цветы Омск»."
+  schema={crumbs}
+>
+  <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Блог</div>
+  <div class="container page-intro">
+    <h1>Блог о цветах</h1>
+    <p>Пишем просто и по делу: как выбрать букет, как продлить ему жизнь и как устроена доставка по Омску.</p>
+  </div>
+
+  <div class="container">
+    <nav class="chips" aria-label="Категории статей">
+      <a class="chip is-active" href="/blog/">Все</a>
+      {postCategories.map((category) => (
+        <a class="chip" href={`/blog/${category.slug}/`}>{category.name}</a>
+      ))}
+    </nav>
+  </div>
+
+  <section class="section" style="padding-top:8px">
+    <div class="container">
+      <div class="grid grid-3">
+        {posts.map((post) => (
+          <article class="card category-card">
+            <span class="post-meta">{formatDate(post.data.pubDate)} · {postCategories.find((c) => c.slug === post.data.category)?.name}</span>
+            <h3><a href={`/blog/${post.data.category}/${post.id}/`}>{post.data.title}</a></h3>
+            <p>{post.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

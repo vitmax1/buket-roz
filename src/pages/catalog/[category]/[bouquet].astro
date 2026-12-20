@@ -1,0 +1,63 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { bouquetCategories, categoryName, formatPrice, site } from '../../../data/site';
+import { breadcrumbs, productSchema } from '../../../lib/schema';
+
+export async function getStaticPaths() {
+  const bouquets: CollectionEntry<'bouquets'>[] = await getCollection('bouquets');
+  return bouquets.map((entry) => ({
+    params: { category: entry.data.category, bouquet: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props { entry: CollectionEntry<'bouquets'> }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const category = categoryName(bouquetCategories, entry.data.category);
+const orderHref = `/contacts/?bouquet=${encodeURIComponent(entry.data.title)}`;
+
+const crumbs = breadcrumbs([
+  { name: 'Главная', url: '/' },
+  { name: 'Каталог', url: '/catalog/' },
+  { name: category, url: `/catalog/${entry.data.category}/` },
+  { name: entry.data.title, url: `/catalog/${entry.data.category}/${entry.id}/` },
+]);
+---
+
+<Base title={entry.data.title} description={entry.data.description} schema={[productSchema(entry), crumbs]}>
+  <div class="container breadcrumbs">
+    <a href="/">Главная</a><span>/</span><a href="/catalog/">Каталог</a><span>/</span>
+    <a href={`/catalog/${entry.data.category}/`}>{category}</a><span>/</span>{entry.data.title}
+  </div>
+
+  <div class="container detail">
+    <div class="detail-grid">
+      <div class="detail-media">
+        <img
+          src="/images/bouquet.svg"
+          alt={entry.data.title}
+          width="600"
+          height="450"
+          style={`filter:hue-rotate(${entry.data.hue}deg)`}
+        />
+      </div>
+      <div>
+        <p class="eyebrow">{category}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="lead" style="font-size:1.05rem;color:var(--muted)">{entry.data.description}</p>
+        <p class="price">
+          {formatPrice(entry.data.price)}
+          {entry.data.oldPrice && <span class="old-price">{formatPrice(entry.data.oldPrice)}</span>}
+        </p>
+        <div class="btn-row" style="margin:20px 0 8px">
+          <a class="btn btn-primary" href={orderHref}>Заказать букет</a>
+          <a class="btn btn-outline" href={site.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+        </div>
+        <p class="form-hint">Доставка по Омску от 2 часов · Самовывоз бесплатно</p>
+        <div class="prose" style="margin-top:28px"><Content /></div>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,86 @@
+# ЗАМЕНИТЕ repo на свой GitHub-репозиторий (владелец/репозиторий).
+# Для локальной разработки раскомментируйте local_backend: true и запустите `npm run admin`.
+backend:
+  name: github
+  repo: REPLACE_WITH_OWNER/REPLACE_WITH_REPO
+  branch: main
+  commit_messages:
+    create: 'Добавлено: {{collection}} «{{slug}}»'
+    update: 'Обновлено: {{collection}} «{{slug}}»'
+    delete: 'Удалено: {{collection}} «{{slug}}»'
+    uploadMedia: 'Загружено изображение: {{path}}'
+    deleteMedia: 'Удалено изображение: {{path}}'
+
+# local_backend: true
+
+site_url: https://cvetyomsk.ru
+display_url: https://cvetyomsk.ru
+logo_url: /favicon.svg
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: bouquets
+    label: Букеты
+    folder: src/content/bouquets
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} — {{price}} ₽'
+    fields:
+      - { label: 'Название', name: 'title', widget: 'string' }
+      - { label: 'Короткое описание', name: 'description', widget: 'text' }
+      - label: 'Категория'
+        name: 'category'
+        widget: 'select'
+        options:
+          - { label: 'На каждый день', value: 'kazhdyy-den' }
+          - { label: 'Розы', value: 'rozy' }
+          - { label: 'Свадебные', value: 'svadebnye' }
+          - { label: 'Полевые', value: 'polevye' }
+          - { label: 'Экзотика', value: 'eksotika' }
+      - { label: 'Цена, ₽', name: 'price', widget: 'number', valueType: 'int', min: 0 }
+      - { label: 'Старая цена, ₽', name: 'oldPrice', widget: 'number', valueType: 'int', min: 0, required: false }
+      - { label: 'Оттенок изображения (0–360)', name: 'hue', widget: 'number', valueType: 'int', min: 0, max: 360, default: 0 }
+      - { label: 'Плашка (например, «Хит»)', name: 'badge', widget: 'string', required: false }
+      - { label: 'Показывать на главной', name: 'featured', widget: 'boolean', default: false }
+      - { label: 'Описание на странице букета', name: 'body', widget: 'markdown', required: false }
+
+  - name: posts
+    label: Статьи блога
+    folder: src/content/posts
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    fields:
+      - { label: 'Заголовок', name: 'title', widget: 'string' }
+      - { label: 'Описание для поисковиков', name: 'description', widget: 'text' }
+      - label: 'Категория'
+        name: 'category'
+        widget: 'select'
+        options:
+          - { label: 'Советы', value: 'sovety' }
+          - { label: 'Уход за цветами', value: 'ukhod' }
+          - { label: 'Доставка', value: 'dostavka' }
+          - { label: 'Новости', value: 'novosti' }
+      - { label: 'Дата публикации', name: 'pubDate', widget: 'datetime', dateFormat: 'YYYY-MM-DD' }
+      - { label: 'Оттенок изображения (0–360)', name: 'hue', widget: 'number', valueType: 'int', min: 0, max: 360, default: 0 }
+      - { label: 'Текст статьи', name: 'body', widget: 'markdown' }
+
+  - name: settings
+    label: Настройки сайта
+    files:
+      - name: site
+        label: Контакты и доставка
+        file: src/data/site.json
+        fields:
+          - { label: 'Телефон (для ссылки tel:)', name: 'phone', widget: 'string' }
+          - { label: 'Телефон (как выводить)', name: 'phoneDisplay', widget: 'string' }
+          - { label: 'Номер WhatsApp (без +)', name: 'whatsappNumber', widget: 'string' }
+          - { label: 'E-mail', name: 'email', widget: 'string' }
+          - { label: 'Ссылка Telegram', name: 'telegram', widget: 'string' }
+          - { label: 'Ссылка WhatsApp', name: 'whatsapp', widget: 'string' }
+          - { label: 'Адрес', name: 'address', widget: 'string' }
+          - { label: 'Ссылка на карту', name: 'mapUrl', widget: 'string' }
+          - { label: 'Часы работы', name: 'hours', widget: 'string' }
+          - { label: 'Условия доставки', name: 'delivery', widget: 'text' }
+          - { label: 'Ключ Turnstile (пусто = выключить)', name: 'turnstileSiteKey', widget: 'string', required: false }

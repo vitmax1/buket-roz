@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categoryName, bouquetCategories, formatPrice } from '../data/site';
+
+interface Props {
+  bouquet: CollectionEntry<'bouquets'>;
+}
+
+const { bouquet } = Astro.props;
+const { data, id } = bouquet;
+const category = categoryName(bouquetCategories, data.category);
+const href = `/catalog/${data.category}/${id}/`;
+const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
+---
+
+<article class="card">
+  <div class="card-media-wrap">
+    <a class="card-media" href={href} aria-label={data.title}>
+      <img
+        src="/images/bouquet.svg"
+        alt={data.title}
+        loading="lazy"
+        width="600"
+        height="450"
+        style={`filter:hue-rotate(${data.hue}deg)`}
+      />
+    </a>
+    {data.badge && <span class="badge">{data.badge}</span>}
+  </div>
+  <div class="card-body">
+    <span class="post-meta">{category}</span>
+    <h3><a href={href}>{data.title}</a></h3>
+    <p>{data.description}</p>
+    <div class="card-meta">
+      <span class="price">
+        {formatPrice(data.price)}
+        {data.oldPrice && <span class="old-price">{formatPrice(data.oldPrice)}</span>}
+      </span>
+      <a class="btn btn-primary btn-small" href={orderHref}>Заказать</a>
+    </div>
+  </div>
+</article>

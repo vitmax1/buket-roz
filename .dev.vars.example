@@ -1,0 +1,4 @@
+# Скопируйте в .dev.vars для локальной разработки (файл в .gitignore)
+TURNSTILE_SECRET_KEY=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=

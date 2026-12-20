@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /thanks/
+
+Sitemap: https://cvetyomsk.ru/sitemap-index.xml
