@@ -1,5 +1,5 @@
 # Cloudflare Pages: привязки для формы обратной связи
-name = "cvety-omsk"
+name = "buket-roz"
 compatibility_date = "2026-12-20"
 pages_build_output_dir = "./dist"
 
