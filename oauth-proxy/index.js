@@ -4,13 +4,9 @@
 
 const CLIENT_ID = 'Iv23lil9KXYyn6wt44FD';
 
-function redirectUri(url) {
-  return `${url.origin}/callback`;
-}
-
 function html(body) {
   return new Response(body, {
-    headers: { 'content-type': 'text/html; charset=utf-8' },
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
   });
 }
 
@@ -29,7 +25,6 @@ export default {
       const scope = url.searchParams.get('scope') || 'repo';
       const github = new URL('https://github.com/login/oauth/authorize');
       github.searchParams.set('client_id', env.GITHUB_CLIENT_ID ?? CLIENT_ID);
-      github.searchParams.set('redirect_uri', redirectUri(url));
       github.searchParams.set('scope', scope);
       github.searchParams.set('state', state);
       github.searchParams.set('allow_signup', 'false');
@@ -56,6 +51,7 @@ export default {
       return new Response(page, {
         headers: {
           'content-type': 'text/html; charset=utf-8',
+          'cache-control': 'no-store',
           'set-cookie': `decap_oauth_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/callback`,
         },
       });
@@ -82,7 +78,6 @@ export default {
           client_id: env.GITHUB_CLIENT_ID ?? CLIENT_ID,
           client_secret: env.GITHUB_CLIENT_SECRET,
           code,
-          redirect_uri: redirectUri(url),
         }),
       });
       const data = await tokenResponse.json().catch(() => ({}));
