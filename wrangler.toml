@@ -3,6 +3,9 @@ name = "cvety-omsk"
 compatibility_date = "2026-12-20"
 pages_build_output_dir = "./dist"
 
+[assets]
+directory = "./dist"
+
 # Раскомментируйте после создания D1 и подстановки реального database_id.
 # Пока база не создана, форма просто не сохраняет заявки — сайт работает без неё.
 # [[d1_databases]]
