@@ -71,7 +71,7 @@ body {
     Roboto,
     Arial,
     sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -173,7 +173,7 @@ img {
   display: grid;
   place-items: center;
   color: var(--rose);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 .main-nav {
   display: flex;
@@ -183,7 +183,7 @@ img {
 }
 .main-nav a {
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .main-nav a:hover {
   color: var(--rose);
@@ -204,7 +204,7 @@ img {
   border-radius: 999px;
   border: 1px solid transparent;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
@@ -235,7 +235,7 @@ img {
 }
 .btn-small {
   padding: 9px 16px;
-  font-size: 0.875rem;
+  font-size: 0.95rem;
 }
 .btn-row {
   display: flex;
@@ -256,19 +256,19 @@ img {
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--rose);
   margin-bottom: 18px;
 }
 .hero p.lead {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   color: var(--muted);
   max-width: 34em;
 }
 .hero-note {
   margin-top: 22px;
-  font-size: 0.875rem;
+  font-size: 1.1rem;
   color: var(--muted);
 }
 .hero-figure {
@@ -291,7 +291,7 @@ img {
   background: var(--paper);
   padding: 10px 16px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   box-shadow: var(--shadow);
 }
 
@@ -366,7 +366,7 @@ img {
 }
 .card-body p {
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: 1rem;
   margin: 0;
 }
 .card-meta {
@@ -386,7 +386,7 @@ img {
 .old-price {
   color: var(--muted);
   text-decoration: line-through;
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin-left: 8px;
 }
 .badge {
@@ -423,7 +423,7 @@ img {
 /* Breadcrumbs */
 .breadcrumbs {
   padding: 22px 0 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 .breadcrumbs a {
@@ -453,7 +453,7 @@ img {
   padding: 8px 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 1rem;
   background: var(--paper);
   color: var(--ink);
 }
@@ -509,7 +509,7 @@ img {
 }
 .post-meta {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 /* Contact */
@@ -525,7 +525,7 @@ img {
   padding: 28px;
 }
 .contact-info dt {
-  font-size: 0.8rem;
+  font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -533,7 +533,7 @@ img {
 }
 .contact-info dd {
   margin: 4px 0 0;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 }
 .messenger-row {
   display: flex;
@@ -553,7 +553,7 @@ img {
 .form label {
   display: grid;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 .form input[type='text'],
@@ -567,7 +567,7 @@ img {
   background: var(--cream);
   color: var(--ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .form textarea {
   min-height: 120px;
@@ -578,14 +578,14 @@ img {
   gap: 10px;
   align-items: start;
   font-weight: 400;
-  font-size: 0.82rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 .form .consent input {
   margin-top: 5px;
 }
 .form-hint {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 .form-error {
@@ -659,7 +659,7 @@ img {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   margin-top: 40px;
   padding-top: 20px;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: #a9b4ab;
 }
 
