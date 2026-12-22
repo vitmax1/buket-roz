@@ -77,7 +77,7 @@ export async function onRequestPost({ request, env }) {
   // Уведомление в Telegram (опционально).
   if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
     const text = [
-      '🌸 Новая заявка с сайта «Цветы Омск»',
+      '🌸 Новая заявка с сайта «Розовый букет»',
       `Имя: ${name}`,
       `Телефон: ${phone}`,
       email ? `Email: ${email}` : '',
