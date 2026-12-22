@@ -5,6 +5,7 @@ backend:
   repo: __REPO__
   branch: __BRANCH__
   client_id: __CLIENT_ID__
+__AUTH_BASE__
   commit_messages:
     create: 'Добавлено: {{collection}} «{{slug}}»'
     update: 'Обновлено: {{collection}} «{{slug}}»'

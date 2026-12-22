@@ -35,11 +35,14 @@ const template = readFileSync(join(root, 'src', 'admin', 'config.template.yml'),
 const isLocal = process.env.DECAP_LOCAL_BACKEND === '1'
   || (process.env.DECAP_LOCAL_BACKEND !== '0' && !process.env.GITHUB_REPO);
 const localBackend = isLocal ? 'local_backend: true' : '# local_backend: true';
+const authBase = process.env.AUTH_BASE_URL ?? 'https://buket-roz-auth.ruscaxap.workers.dev';
+const authLine = isLocal ? `  # base_url: ${authBase}` : `  base_url: ${authBase}`;
 const config = template
   .replaceAll('__SITE_URL__', site.siteUrl)
   .replaceAll('__REPO__', process.env.GITHUB_REPO ?? 'REPLACE_WITH_OWNER/REPLACE_WITH_REPO')
   .replaceAll('__CLIENT_ID__', process.env.GITHUB_CLIENT_ID ?? 'REPLACE_WITH_GITHUB_CLIENT_ID')
   .replaceAll('__BRANCH__', process.env.GITHUB_BRANCH ?? 'master')
+  .replaceAll('__AUTH_BASE__', authLine)
   .replaceAll('__LOCAL_BACKEND__', localBackend);
 writeFileSync(join(dest, 'config.yml'), config);
 
