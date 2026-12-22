@@ -11,7 +11,7 @@ const { data, id } = rose;
 const hasPhoto = data.images?.length > 0;
 const cover = hasPhoto ? data.images[0] : site.ogImage;
 const href = `/bukety-iz-roz/${id}/`;
-const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
+const orderHref = `${site.telegram}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать «${data.title}». Подскажите, пожалуйста, наличие и стоимость.`)}`;
 ---
 
 <article class="card">
@@ -38,7 +38,7 @@ const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
         {formatPrice(data.price)}
         {data.oldPrice && <span class="old-price">{formatPrice(data.oldPrice)}</span>}
       </span>
-      <a class="btn btn-primary btn-small" href={orderHref}>Заказать</a>
+      <a class="btn btn-primary btn-small" href={orderHref} target="_blank" rel="noopener noreferrer">Заказать</a>
     </div>
   </div>
 </article>

@@ -19,7 +19,7 @@ const { Content } = await render(entry);
 const { data } = entry;
 const photos: string[] = data.images?.length ? data.images : [site.ogImage];
 const cover = photos[0];
-const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
+const orderHref = `${site.telegram}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать «${data.title}». Подскажите, пожалуйста, наличие и стоимость.`)}`;
 
 const crumbs = breadcrumbs([
   { name: 'Главная', url: '/' },
@@ -59,7 +59,7 @@ const others = allRoses
           {data.oldPrice && <span class="old-price">{formatPrice(data.oldPrice)}</span>}
         </p>
         <div class="btn-row btn-row--order">
-          <a class="btn btn-primary" href={orderHref}>Заказать букет</a>
+          <a class="btn btn-primary" href={orderHref} target="_blank" rel="noopener noreferrer">Заказать букет</a>
           <a class="btn btn-outline" href={site.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
         </div>
         <p class="form-hint">Доставка по Омску от 2 часов · Самовывоз бесплатно</p>

@@ -2,7 +2,7 @@
 
 Папка проекта: `C:\_JOB\_sites\flowers`.
 
-Стек: **Astro (статический HTML)** + **Decap CMS (бесплатная админка)** + **Cloudflare Pages (бесплатный CDN)** + **Pages Function + D1 (бесплатная форма заявок)**. VPS не нужен.
+Стек: **Astro (статический HTML)** + **Decap CMS (бесплатная админка через OAuth-прокси)** + **Cloudflare Workers (бесплатный CDN)**. Заявки принимаются через Telegram/WhatsApp/телефон. VPS не нужен.
 
 ## Быстрый старт
 
@@ -37,7 +37,7 @@ npm run preview
 | Статьи блога | `src/content/posts/*.md` | Да |
 | Фото букетов | `public/images/uploads/` | Да, поле «Фото букета» |
 | Шаблон конфига админки | `src/admin/config.template.yml` | Нет (тех. настройка) |
-| Форму заявок | `functions/api/contact.js` | Нет (код) |
+| OAuth-прокси админки | `oauth-proxy/index.js`, `wrangler.auth.toml` | Нет (код) |
 | Стили | `src/styles/global.css` | Нет (код) |
 | Шрифты (Cormorant Garamond, Manrope) | `public/fonts/*.woff2` | Нет (локальные файлы) |
 
@@ -54,7 +54,7 @@ npm run preview
 
 Фото загружаются в поле «Фото букета» (до 5 штук, рекомендуется 2–3). Первое фото становится обложкой карточки в каталоге, `og:image`/`twitter:image` и `Product.image`; на странице букета фото показываются слайдером. Слайдер сделан на CSS (радиокнопки + `:checked`), без JavaScript — кликабельные точки работают и на мобильном. Если фото не загружено, используется общий `/images/bouquet.svg` с подсветкой оттенка `hue`. Загруженные файлы попадают в `public/images/uploads/`.
 - **Статьи:** заголовок, описание, категория, дата, текст → метатеги и JSON-LD (`BlogPosting`).
-- **Контакты:** телефон, e-mail, мессенджеры, адрес, часы, условия доставки, ключ Turnstile.
+- **Контакты:** телефон, e-mail, мессенджеры, адрес, часы, условия доставки.
 
 ## Настройка GitHub OAuth (для production)
 
@@ -69,22 +69,20 @@ npm run preview
 
 Для локального редактирования достаточно двух терминалов (`npm run dev` и `npm run admin`) — см. раздел выше. Принудительно выключить локальный режим можно переменной `DECAP_LOCAL_BACKEND=0`.
 
-## Деплой на Cloudflare Pages (бесплатно)
+## Деплой на Cloudflare (бесплатно)
 
-1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.
+Текущий сайт развёрнут как Worker со статикой из `dist/`:
+
+1. Workers & Pages → Create → Connect to Git → репозиторий `vitmax1/buket-roz`, ветка `master`.
 2. Build command: `npm run build`; output directory: `dist`.
-3. Переменные сборки: `GITHUB_REPO`, `GITHUB_CLIENT_ID`.
-4. Создайте D1-базу:
+3. Переменные сборки (не Runtime): `GITHUB_REPO`, `GITHUB_CLIENT_ID`.
+4. Админка на production авторизуется через OAuth-прокси `https://buket-roz-auth.ruscaxap.workers.dev`:
    ```bash
-   npx wrangler d1 create cvety-omsk-leads
+   npx wrangler deploy --config wrangler.auth.toml
+   npx wrangler secret put GITHUB_CLIENT_SECRET --config wrangler.auth.toml
    ```
-   Вставьте `database_id` в `wrangler.toml` вместо `REPLACE_WITH_D1_DATABASE_ID`.
-5. Создайте таблицу:
-   ```bash
-   npx wrangler d1 execute cvety-omsk-leads --file=./db/schema.sql --remote
-   ```
-6. Секреты Pages: `TURNSTILE_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (по желанию).
-7. Подключите домен, убедитесь, что `siteUrl` в админке совпадает с реальным доменом, и проверьте DNS.
+   Redirect URI в GitHub OAuth App: `https://buket-roz-auth.ruscaxap.workers.dev/callback`.
+5. Если меняется домен, обновите `siteUrl` в админке — canonical, sitemap и robots пересоберутся автоматически.
 
 ## SEO в шаблоне
 
@@ -97,7 +95,7 @@ npm run preview
 ## Замечания
 
 - `npm install` может показывать предупреждения по peer-зависимостям `decap-cms` — это только dev-админка.
-- **Форма заявок работает только на Cloudflare Pages.** В `npm run dev` `POST /api/contact` отдаёт 404, потому что Astro не исполняет Pages Functions из `functions/`. Для локальной проверки формы: `npm i -D wrangler`, `npm run build`, `npx wrangler d1 execute cvety-omsk-leads --local --file=./db/schema.sql`, затем `npx wrangler pages dev dist --port 8788` и откройте `http://localhost:8788/contacts/`. Проверить заявки: `npx wrangler d1 execute cvety-omsk-leads --local --command="SELECT * FROM leads"`.
+- Заявки принимаются через Telegram, WhatsApp и телефон — кнопки «Заказать» на карточках открывают Telegram с готовым текстом.
 - Включите в Cloudflare «Always Use HTTPS» и Brotli.
 - Страница `/privacy/` — заполните её под свой статус (ИП/самозанятый).
 - Не меняйте `slug` у страниц букетов после публикации: ссылки на него уже зашиты в контенте. Если всё же меняете — обновите ссылки в статьях.

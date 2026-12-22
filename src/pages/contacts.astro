@@ -53,14 +53,3 @@ const contactPage = {
     </div>
   </section>
 </Base>
-
-{/* Статика не знает query-параметры на этапе сборки — подставляем название букета на клиенте */}
-<script is:inline>
-  const bouquet = new URLSearchParams(window.location.search).get('bouquet');
-  if (bouquet) {
-    const field = document.querySelector('textarea[name="message"]');
-    if (field && !field.value) {
-      field.value = `Здравствуйте! Хочу заказать букет «${bouquet}». Подскажите, пожалуйста, наличие и стоимость.`;
-    }
-  }
-</script>
