@@ -3,7 +3,7 @@
 backend:
   name: github
   repo: __REPO__
-  branch: main
+  branch: __BRANCH__
   client_id: __CLIENT_ID__
   commit_messages:
     create: 'Добавлено: {{collection}} «{{slug}}»'
@@ -12,7 +12,7 @@ backend:
     uploadMedia: 'Загружено изображение: {{path}}'
     deleteMedia: 'Удалено изображение: {{path}}'
 
-# local_backend: true
+__LOCAL_BACKEND__
 
 site_url: __SITE_URL__
 display_url: __SITE_URL__
@@ -21,30 +21,43 @@ media_folder: public/images/uploads
 public_folder: /images/uploads
 
 collections:
-  - name: bouquets
-    label: Букеты
-    folder: src/content/bouquets
+  - name: roseCounts
+    label: Букеты из роз
+    folder: src/content/rose-counts
     create: true
     slug: '{{slug}}'
     summary: '{{title}} — {{price}} ₽'
     fields:
       - { label: 'Название', name: 'title', widget: 'string' }
-      - { label: 'Короткое описание', name: 'description', widget: 'text' }
-      - label: 'Категория'
-        name: 'category'
-        widget: 'select'
-        options:
-          - { label: 'На каждый день', value: 'kazhdyy-den' }
-          - { label: 'Розы', value: 'rozy' }
-          - { label: 'Свадебные', value: 'svadebnye' }
-          - { label: 'Полевые', value: 'polevye' }
-          - { label: 'Экзотика', value: 'eksotika' }
+      - { label: 'Количество роз', name: 'count', widget: 'number', valueType: 'int', min: 1 }
+      - { label: 'SEO-заголовок', name: 'seoTitle', widget: 'string' }
+      - { label: 'SEO-описание', name: 'seoDescription', widget: 'text' }
       - { label: 'Цена, ₽', name: 'price', widget: 'number', valueType: 'int', min: 0 }
       - { label: 'Старая цена, ₽', name: 'oldPrice', widget: 'number', valueType: 'int', min: 0, required: false }
       - { label: 'Оттенок изображения (0–360)', name: 'hue', widget: 'number', valueType: 'int', min: 0, max: 360, default: 0 }
       - { label: 'Плашка (например, «Хит»)', name: 'badge', widget: 'string', required: false }
-      - { label: 'Показывать на главной', name: 'featured', widget: 'boolean', default: false }
-      - { label: 'Описание на странице букета', name: 'body', widget: 'markdown', required: false }
+      - label: 'Фото букета (2–3, первое — обложка)'
+        name: 'images'
+        widget: 'list'
+        hint: 'Загрузите 2–3 фото. Первое станет обложкой в каталоге, в соцсетях и в микроразметке.'
+        max: 5
+        field: { label: 'Фото', name: 'src', widget: 'image', choose_url: true }
+      - { label: 'Вступление', name: 'intro', widget: 'text' }
+      - { label: 'Поводы', name: 'occasions', widget: 'text' }
+      - { label: 'Уход', name: 'care', widget: 'text' }
+      - label: 'Оттенки'
+        name: 'variants'
+        widget: 'list'
+        fields:
+          - { label: 'Название', name: 'name', widget: 'string' }
+          - { label: 'Оттенок (0–360)', name: 'hue', widget: 'number', valueType: 'int', min: 0, max: 360 }
+      - label: 'Вопросы и ответы'
+        name: 'faq'
+        widget: 'list'
+        fields:
+          - { label: 'Вопрос', name: 'question', widget: 'string' }
+          - { label: 'Ответ', name: 'answer', widget: 'text' }
+      - { label: 'Текст страницы', name: 'body', widget: 'markdown', required: false }
 
   - name: posts
     label: Статьи блога
@@ -89,8 +102,8 @@ collections:
           - { label: 'Часы для микроразметки (Mo-Su 09:00-21:00)', name: 'openingHours', widget: 'string' }
           - { label: 'Ценовой диапазон', name: 'priceRange', widget: 'string' }
           - { label: 'Картинка для соцсетей (/images/…)', name: 'ogImage', widget: 'string' }
-          - { label: 'SEO-заголовок каталога', name: 'catalogSeoTitle', widget: 'string' }
-          - { label: 'SEO-описание каталога', name: 'catalogSeoDescription', widget: 'text' }
+          - { label: 'SEO-заголовок каталога роз', name: 'catalogSeoTitle', widget: 'string' }
+          - { label: 'SEO-описание каталога роз', name: 'catalogSeoDescription', widget: 'text' }
           - { label: 'SEO-заголовок блога', name: 'blogSeoTitle', widget: 'string' }
           - { label: 'SEO-описание блога', name: 'blogSeoDescription', widget: 'text' }
           - { label: 'SEO-заголовок контактов', name: 'contactsSeoTitle', widget: 'string' }
@@ -109,20 +122,6 @@ collections:
           - { label: 'Часы работы (для сайта)', name: 'hours', widget: 'string' }
           - { label: 'Условия доставки', name: 'delivery', widget: 'text' }
           - { label: 'Ключ Turnstile (пусто = выключить)', name: 'turnstileSiteKey', widget: 'string', required: false }
-
-      - name: bouquet-categories
-        label: Категории букетов
-        file: src/data/bouquet-categories.json
-        fields:
-          - label: Категории
-            name: categories
-            widget: list
-            fields:
-              - { label: 'Название', name: 'name', widget: 'string' }
-              - { label: 'Slug (латиницей)', name: 'slug', widget: 'string' }
-              - { label: 'Описание', name: 'description', widget: 'text' }
-              - { label: 'SEO-заголовок', name: 'seoTitle', widget: 'string' }
-              - { label: 'SEO-описание', name: 'seoDescription', widget: 'text' }
 
       - name: post-categories
         label: Категории блога

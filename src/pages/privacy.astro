@@ -1,9 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+
+const crumbs = breadcrumbs([
+  { name: 'Главная', url: '/' },
+  { name: 'Политика конфиденциальности', url: '/privacy/' },
+]);
 ---
 
-<Base title={site.privacySeoTitle} description={site.privacySeoDescription}>
+<Base title={site.privacySeoTitle} description={site.privacySeoDescription} schema={crumbs}>
   <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Политика конфиденциальности</div>
   <div class="container detail">
     <article class="prose">

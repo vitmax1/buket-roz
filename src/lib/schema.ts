@@ -16,20 +16,20 @@ export function breadcrumbs(items: Crumb[]) {
   };
 }
 
-export function productSchema(bouquet: CollectionEntry<'bouquets'>) {
+export function productSchema(rose: CollectionEntry<'roseCounts'>, image = site.ogImage) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: bouquet.data.title,
-    description: bouquet.data.description,
-    image: absoluteUrl(site.ogImage),
+    name: rose.data.title,
+    description: rose.data.seoDescription,
+    image: absoluteUrl(image),
     brand: { '@type': 'Brand', name: site.name },
     offers: {
       '@type': 'Offer',
-      price: bouquet.data.price,
+      price: rose.data.price,
       priceCurrency: 'RUB',
       availability: 'https://schema.org/InStock',
-      url: `${site.url}/catalog/${bouquet.data.category}/${bouquet.id}/`,
+      url: `${site.url}/bukety-iz-roz/${rose.id}/`,
       seller: { '@id': `${site.url}/#organization` },
     },
   };

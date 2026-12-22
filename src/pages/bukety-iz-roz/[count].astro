@@ -1,0 +1,121 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RoseSlider from '../../components/RoseSlider.astro';
+import { formatPrice, site } from '../../data/site';
+import { breadcrumbs, productSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
+  return roses.map((entry) => ({
+    params: { count: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props { entry: CollectionEntry<'roseCounts'> }
+const { entry } = Astro.props as Props;
+const { Content } = await render(entry);
+const { data } = entry;
+const photos: string[] = data.images?.length ? data.images : [site.ogImage];
+const cover = photos[0];
+const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
+
+const crumbs = breadcrumbs([
+  { name: 'Главная', url: '/' },
+  { name: 'Букеты из роз', url: '/bukety-iz-roz/' },
+  { name: data.title, url: `/bukety-iz-roz/${entry.id}/` },
+]);
+
+const allRoses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
+const others = allRoses
+  .filter((rose) => rose.id !== entry.id)
+  .sort((a, b) => a.data.count - b.data.count);
+---
+
+<Base
+  title={data.seoTitle}
+  description={data.seoDescription}
+  type="product"
+  image={cover}
+  imageAlt={data.title}
+  schema={[productSchema(entry, cover), crumbs]}
+>
+  <div class="container breadcrumbs">
+    <a href="/">Главная</a><span>/</span><a href="/bukety-iz-roz/">Букеты из роз</a><span>/</span>{data.title}
+  </div>
+
+  <div class="container detail">
+    <div class="detail-grid">
+      <div class="detail-media">
+        <RoseSlider id={entry.id} images={photos} title={data.title} />
+      </div>
+      <div>
+        {data.badge && <p class="eyebrow">{data.badge}</p>}
+        <h1>{data.title}</h1>
+        <p class="lead lead-muted">{data.intro}</p>
+        <p class="price">
+          {formatPrice(data.price)}
+          {data.oldPrice && <span class="old-price">{formatPrice(data.oldPrice)}</span>}
+        </p>
+        <div class="btn-row btn-row--order">
+          <a class="btn btn-primary" href={orderHref}>Заказать букет</a>
+          <a class="btn btn-outline" href={site.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+        </div>
+        <p class="form-hint">Доставка по Омску от 2 часов · Самовывоз бесплатно</p>
+
+        <h2 class="h-sub">Оттенки</h2>
+        <ul class="detail-list">
+          {data.variants.map((variant: { name: string; hue: number }) => (
+            <li>
+              <span class="variant-dot" style={`background:hsl(${variant.hue} 55% 62%)`} aria-hidden="true"></span>
+              {variant.name}
+            </li>
+          ))}
+        </ul>
+
+        <p class="spaced-top"><strong>Поводы:</strong> {data.occasions}</p>
+        <p><strong>Уход:</strong> {data.care}</p>
+
+        <div class="prose prose--spaced"><Content /></div>
+
+        {data.faq.length > 0 && (
+          <section class="faq-section">
+            <h2 class="h-faq">Частые вопросы</h2>
+            <div class="prose">
+              {data.faq.map((item: { question: string; answer: string }) => (
+                <div class="faq-item">
+                  <h3 class="faq-question">{item.question}</h3>
+                  <p>{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <hr class="soft-hr" />
+        <p><a class="text-link" href="/bukety-iz-roz/">← Все букеты из роз</a></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Другие форматы</p>
+          <h2>Сравнить букеты</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {others.map((rose) => (
+          <a class="card category-card" href={`/bukety-iz-roz/${rose.id}/`}>
+            <span class="post-meta">{rose.data.count} роз · {formatPrice(rose.data.price)}</span>
+            <h3>{rose.data.title}</h3>
+            <p>{rose.data.intro}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

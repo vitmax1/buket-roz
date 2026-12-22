@@ -30,10 +30,17 @@ if (!bundle) {
 // репозиторий и Client ID — из переменных окружения (или остаются заглушками).
 const site = JSON.parse(readFileSync(join(root, 'src', 'data', 'site.json'), 'utf8'));
 const template = readFileSync(join(root, 'src', 'admin', 'config.template.yml'), 'utf8');
+// Без GITHUB_REPO считаем, что это локальная разработка: админка работает
+// через decap-server. В production задайте GITHUB_REPO и GITHUB_CLIENT_ID.
+const isLocal = process.env.DECAP_LOCAL_BACKEND === '1'
+  || (process.env.DECAP_LOCAL_BACKEND !== '0' && !process.env.GITHUB_REPO);
+const localBackend = isLocal ? 'local_backend: true' : '# local_backend: true';
 const config = template
   .replaceAll('__SITE_URL__', site.siteUrl)
   .replaceAll('__REPO__', process.env.GITHUB_REPO ?? 'REPLACE_WITH_OWNER/REPLACE_WITH_REPO')
-  .replaceAll('__CLIENT_ID__', process.env.GITHUB_CLIENT_ID ?? 'REPLACE_WITH_GITHUB_CLIENT_ID');
+  .replaceAll('__CLIENT_ID__', process.env.GITHUB_CLIENT_ID ?? 'REPLACE_WITH_GITHUB_CLIENT_ID')
+  .replaceAll('__BRANCH__', process.env.GITHUB_BRANCH ?? 'master')
+  .replaceAll('__LOCAL_BACKEND__', localBackend);
 writeFileSync(join(dest, 'config.yml'), config);
 
 writeFileSync(

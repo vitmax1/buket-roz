@@ -32,20 +32,21 @@ const crumbs = breadcrumbs([
   </div>
 
   <div class="container detail">
-    <div class="grid" style="grid-template-columns:minmax(0, 1fr)">
+    <div class="grid grid-single">
       <article class="prose">
         <p class="eyebrow">{category} · <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time></p>
         <h1>{entry.data.title}</h1>
-        <p class="lead" style="font-size:1.1rem;color:var(--muted)">{entry.data.description}</p>
+        <p class="lead lead-article">{entry.data.description}</p>
         <img
           src={site.ogImage}
           alt={entry.data.title}
           width="600"
           height="450"
-          style={`filter:hue-rotate(${entry.data.hue}deg)`}
+          class="hue-tint"
+          style={`--hue:${entry.data.hue}deg`}
         />
         <Content />
-        <hr style="border:0;border-top:1px solid var(--line);margin:40px 0" />
+        <hr class="soft-hr" />
         <p><a class="text-link" href="/blog/">← Все статьи</a></p>
       </article>
     </div>

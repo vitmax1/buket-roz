@@ -1,0 +1,37 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RoseCard from '../../components/RoseCard.astro';
+import { site } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+
+const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
+const sorted = roses.sort((a, b) => a.data.count - b.data.count);
+const crumbs = breadcrumbs([
+  { name: 'Главная', url: '/' },
+  { name: 'Букеты из роз', url: '/bukety-iz-roz/' },
+]);
+---
+
+<Base
+  title={site.catalogSeoTitle}
+  description={site.catalogSeoDescription}
+  schema={crumbs}
+>
+  <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Букеты из роз</div>
+  <div class="container page-intro">
+    <h1>Букеты из роз в Омске</h1>
+    <p>Строго четыре формата — 25, 51, 75 и 101 роза. Каждый собираем под заказ из свежих сортов и доставляем по Омску от 2 часов.</p>
+  </div>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="grid grid-2">
+        {sorted.map((rose) => <RoseCard rose={rose} />)}
+      </div>
+      <p class="form-hint form-hint--spaced">
+        Нужны другие розы или индивидуальная композиция? Напишите нам — соберём букет под ваш повод.
+      </p>
+    </div>
+  </section>
+</Base>

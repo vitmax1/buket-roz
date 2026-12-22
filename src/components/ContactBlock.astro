@@ -15,7 +15,7 @@ const page = Astro.url.pathname;
   <a class="btn btn-outline" href={site.whatsapp} target="_blank" rel="noopener noreferrer">● Написать в WhatsApp</a>
 </div>
 
-<p style="margin:18px 0 12px;color:var(--muted)">Или оставьте заявку — мы перезвоним в течение 15 минут:</p>
+<p class="form-lead">Или оставьте заявку — мы перезвоним в течение 15 минут:</p>
 
 {error === '1' && <p class="form-error" role="alert">Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз или напишите в мессенджер.</p>}
 

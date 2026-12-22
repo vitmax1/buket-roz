@@ -25,7 +25,7 @@ const contactPage = {
     <p>Напишите нам удобным способом или оставьте заявку — мы ответим в течение 15 минут и поможем выбрать букет.</p>
   </div>
 
-  <section class="section" style="padding-top:20px">
+  <section class="section section--tight">
     <div class="container contact-grid">
       <div>
         <dl class="contact-info">
@@ -39,15 +39,15 @@ const contactPage = {
           <dd>{site.hours}</dd>
         </dl>
 
-        <div id="delivery" style="margin-top:28px">
-          <h2 style="font-size:1.6rem">Доставка</h2>
+        <div id="delivery" class="delivery-block">
+          <h2 class="h-section">Доставка</h2>
           <p>{site.delivery}</p>
           <p class="form-hint">Работаем по всем районам Омска: Центральному, Ленинскому, Кировскому, Октябрьскому, Советскому и Кагановичском.</p>
         </div>
       </div>
 
       <div>
-        <h2 style="font-size:1.6rem">Написать нам</h2>
+        <h2 class="h-section">Написать нам</h2>
         <ContactBlock />
       </div>
     </div>

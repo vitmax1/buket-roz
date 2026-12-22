@@ -6,6 +6,8 @@ interface Props {
   description?: string;
   type?: string;
   noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -14,13 +16,15 @@ const {
   description = site.seoDescription,
   type = 'website',
   noindex = false,
+  image: imageProp,
+  imageAlt = `Букеты от ${site.name}`,
   schema = [],
 } = Astro.props;
 
 const pageTitle = title ? `${title} — ${site.name}` : site.seoTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const url = canonical;
-const image = absoluteUrl(site.ogImage);
+const image = absoluteUrl(imageProp ?? site.ogImage);
 
 const graph = {
   '@context': 'https://schema.org',
@@ -85,7 +89,9 @@ const scripts = [graph, ...pageSchemas];
 <meta property="og:url" content={url} />
 <meta property="og:locale" content="ru_RU" />
 <meta property="og:image" content={image} />
+<meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
 
 {scripts.map((item) => (
   <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />

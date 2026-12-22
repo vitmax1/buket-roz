@@ -1,11 +1,11 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import BouquetCard from '../components/BouquetCard.astro';
-import { absoluteUrl, bouquetCategories, site } from '../data/site';
+import RoseCard from '../components/RoseCard.astro';
+import { absoluteUrl, site } from '../data/site';
 
-const bouquets: CollectionEntry<'bouquets'>[] = await getCollection('bouquets');
-const featured = bouquets.filter((b) => b.data.featured).slice(0, 4);
+const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
+const featured = roses.sort((a, b) => a.data.count - b.data.count);
 const allPosts: CollectionEntry<'posts'>[] = await getCollection('posts');
 const posts = allPosts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -14,20 +14,20 @@ const posts = allPosts
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  itemListElement: featured.map((b, index) => ({
+  itemListElement: featured.map((rose, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     item: {
       '@type': 'Product',
-      name: b.data.title,
-      description: b.data.description,
-      image: absoluteUrl(site.ogImage),
+      name: rose.data.title,
+      description: rose.data.seoDescription,
+      image: absoluteUrl(rose.data.images?.[0] ?? site.ogImage),
       offers: {
         '@type': 'Offer',
-        price: b.data.price,
+        price: rose.data.price,
         priceCurrency: 'RUB',
         availability: 'https://schema.org/InStock',
-        url: `${site.url}/catalog/${b.data.category}/${b.id}/`,
+        url: `${site.url}/bukety-iz-roz/${rose.id}/`,
       },
     },
   })),
@@ -39,12 +39,12 @@ const itemList = {
     <div class="container hero-grid">
       <div>
         <p class="eyebrow">Цветочный магазин в Омске</p>
-        <h1>Цветы, которые говорят вместо вас</h1>
+        <h1>Розы, которые говорят вместо вас</h1>
         <p class="lead">
-          Свежие букеты на каждый день, свадьбы и праздники. Собираем под заказ и доставляем по Омску от 2 часов.
+          Четыре проверенных формата — 25, 51, 75 и 101 роза. Свежие сорта, сборка под заказ и доставка по Омску от 2 часов.
         </p>
-        <div class="btn-row" style="margin-top:28px">
-          <a class="btn btn-primary" href="/catalog/">Выбрать букет</a>
+        <div class="btn-row btn-row--hero">
+          <a class="btn btn-primary" href="/bukety-iz-roz/">Выбрать букет</a>
           <a class="btn btn-outline" href={site.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
         </div>
         <p class="hero-note">Самовывоз бесплатно · Работаем ежедневно, 09:00–21:00</p>
@@ -61,38 +61,17 @@ const itemList = {
       <div class="section-head">
         <div>
           <p class="eyebrow">Каталог</p>
-          <h2>Выберите повод</h2>
+          <h2>Букеты из роз</h2>
         </div>
-        <a class="text-link" href="/catalog/">Все букеты →</a>
+        <a class="text-link" href="/bukety-iz-roz/">Все букеты →</a>
       </div>
-      <div class="grid grid-3">
-        {bouquetCategories.map((category) => (
-          <a class="card category-card" href={`/catalog/${category.slug}/`}>
-            <span class="icon" aria-hidden="true">✿</span>
-            <h3>{category.name}</h3>
-            <p>{category.description}</p>
-          </a>
-        ))}
+      <div class="grid grid-2">
+        {featured.map((rose) => <RoseCard rose={rose} />)}
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Популярное</p>
-          <h2>Букеты, которые выбирают чаще всего</h2>
-        </div>
-        <a class="text-link" href="/catalog/">Смотреть каталог →</a>
-      </div>
-      <div class="grid grid-3">
-        {featured.map((bouquet) => <BouquetCard bouquet={bouquet} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft">
     <div class="container">
       <div class="section-head">
         <div>
@@ -101,14 +80,14 @@ const itemList = {
         </div>
       </div>
       <div class="steps">
-        <div class="step"><h3>Выберите букет</h3><p>Просмотрите каталог или опишите идею в мессенджер.</p></div>
+        <div class="step"><h3>Выберите формат</h3><p>25, 51, 75 или 101 роза — подберите повод и оттенок в каталоге.</p></div>
         <div class="step"><h3>Оставьте заявку</h3><p>Форма на сайте, Telegram или WhatsApp — как вам удобнее.</p></div>
-        <div class="step"><h3>Получите цветы</h3><p>Доставим по Омску или подготовим к самовывозу.</p></div>
+        <div class="step"><h3>Получите цветы</h3><p>Доставим по Омску к нужному времени или подготовим к самовывозу.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-soft">
     <div class="container">
       <div class="section-head">
         <div>

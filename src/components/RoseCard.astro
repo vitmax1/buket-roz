@@ -1,15 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { categoryName, bouquetCategories, formatPrice, site } from '../data/site';
+import { formatPrice, site } from '../data/site';
 
 interface Props {
-  bouquet: CollectionEntry<'bouquets'>;
+  rose: CollectionEntry<'roseCounts'>;
 }
 
-const { bouquet } = Astro.props;
-const { data, id } = bouquet;
-const category = categoryName(bouquetCategories, data.category);
-const href = `/catalog/${data.category}/${id}/`;
+const { rose } = Astro.props;
+const { data, id } = rose;
+const hasPhoto = data.images?.length > 0;
+const cover = hasPhoto ? data.images[0] : site.ogImage;
+const href = `/bukety-iz-roz/${id}/`;
 const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
 ---
 
@@ -17,20 +18,21 @@ const orderHref = `/contacts/?bouquet=${encodeURIComponent(data.title)}`;
   <div class="card-media-wrap">
     <a class="card-media" href={href} aria-label={data.title}>
       <img
-        src={site.ogImage}
+        src={cover}
         alt={data.title}
         loading="lazy"
         width="600"
         height="450"
-        style={`filter:hue-rotate(${data.hue}deg)`}
+        class={hasPhoto ? undefined : 'hue-tint'}
+        style={hasPhoto ? undefined : `--hue:${data.hue}deg`}
       />
     </a>
     {data.badge && <span class="badge">{data.badge}</span>}
   </div>
   <div class="card-body">
-    <span class="post-meta">{category}</span>
+    <span class="post-meta">{data.count} роз</span>
     <h3><a href={href}>{data.title}</a></h3>
-    <p>{data.description}</p>
+    <p>{data.seoDescription}</p>
     <div class="card-meta">
       <span class="price">
         {formatPrice(data.price)}

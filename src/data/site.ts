@@ -1,6 +1,5 @@
 // Всё редактируется в админке: Настройки сайта + Категории.
 import editable from './site.json';
-import bouquetData from './bouquet-categories.json';
 import postData from './post-categories.json';
 
 export const site = {
@@ -19,7 +18,6 @@ export type Category = {
   seoDescription?: string;
 };
 
-export const bouquetCategories: Category[] = bouquetData.categories;
 export const postCategories: Category[] = postData.categories;
 
 export function absoluteUrl(path: string): string {
