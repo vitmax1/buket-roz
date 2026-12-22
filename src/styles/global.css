@@ -159,7 +159,7 @@ img {
   gap: 10px;
   color: var(--ink);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 600;
 }
 .brand:hover {
@@ -687,7 +687,7 @@ img {
   color: var(--muted);
 }
 .h-section {
-  font-size: 1.6rem;
+  font-size: 2rem;
 }
 .h-sub {
   font-size: 1.35rem;
