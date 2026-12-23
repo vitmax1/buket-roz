@@ -439,7 +439,7 @@ img {
 }
 .page-intro p {
   color: var(--muted);
-  max-width: 46em;
+  max-width: 36em;
 }
 
 /* Chips */
