@@ -159,7 +159,7 @@ img {
   gap: 10px;
   color: var(--ink);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 600;
 }
 .brand:hover {
@@ -256,7 +256,7 @@ img {
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--rose);
   margin-bottom: 18px;
