@@ -54,7 +54,7 @@ const name = `slider-${id}`;
   .slider-viewport { overflow: hidden; border-radius: 20px; background: var(--rose-soft); }
   .slider-track { display: flex; transition: transform 0.4s ease; }
   .slider-slide { flex: 0 0 100%; }
-  .slider-slide img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .slider-slide img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
   .slider-nav { display: flex; justify-content: center; gap: 9px; margin: 14px 0; }
   .slider-nav label {
@@ -75,5 +75,13 @@ const name = `slider-${id}`;
   .slider-radio:nth-of-type(4):checked ~ .slider-nav label:nth-child(4),
   .slider-radio:nth-of-type(5):checked ~ .slider-nav label:nth-child(5) {
     background: var(--rose); transform: scale(1.25);
+  }
+
+  /* На узких экранах колонка становится во всю ширину — не делаем её слишком высокой */
+  @media (max-width: 900px) {
+    .slider-slide img { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 620px) {
+    .slider-slide img { aspect-ratio: 1 / 1; }
   }
 </style>
