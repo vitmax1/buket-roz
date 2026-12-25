@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Букет цветов">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f8e9ea"/>
-      <stop offset="1" stop-color="#eef1e6"/>
+      <stop offset="0" stop-color="#fde8ed"/>
+      <stop offset="1" stop-color="#eaf5ec"/>
     </linearGradient>
     <linearGradient id="wrap" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fffdfb"/>
@@ -13,12 +13,12 @@
   <g opacity="0.5" fill="#fff">
     <circle cx="70" cy="70" r="50"/><circle cx="530" cy="110" r="70"/><circle cx="90" cy="390" r="60"/>
   </g>
-  <g stroke="#6f8a6b" stroke-width="5" stroke-linecap="round" fill="none">
+  <g stroke="#4f8a5e" stroke-width="5" stroke-linecap="round" fill="none">
     <path d="M300 320 L150 130"/><path d="M300 320 L230 100"/><path d="M300 320 L300 90"/>
     <path d="M300 320 L370 100"/><path d="M300 320 L450 130"/><path d="M300 320 L195 175"/>
     <path d="M300 320 L405 175"/>
   </g>
-  <g fill="#7fa07a" opacity="0.9">
+  <g fill="#62a873" opacity="0.9">
     <ellipse cx="215" cy="205" rx="34" ry="13" transform="rotate(-35 215 205)"/>
     <ellipse cx="385" cy="205" rx="34" ry="13" transform="rotate(35 385 205)"/>
     <ellipse cx="255" cy="155" rx="28" ry="11" transform="rotate(-55 255 155)"/>
@@ -26,23 +26,23 @@
   </g>
   <g>
     <g transform="translate(150 130)">
-      <g fill="#c96a7d"><circle cx="0" cy="-26" r="20"/><circle cx="25" cy="-8" r="20"/><circle cx="15" cy="22" r="20"/><circle cx="-15" cy="22" r="20"/><circle cx="-25" cy="-8" r="20"/></g>
+      <g fill="#d64d6d"><circle cx="0" cy="-26" r="20"/><circle cx="25" cy="-8" r="20"/><circle cx="15" cy="22" r="20"/><circle cx="-15" cy="22" r="20"/><circle cx="-25" cy="-8" r="20"/></g>
       <circle r="15" fill="#f3c9a3"/>
     </g>
     <g transform="translate(230 100)">
-      <g fill="#d98a97"><circle cx="0" cy="-28" r="22"/><circle cx="27" cy="-9" r="22"/><circle cx="17" cy="24" r="22"/><circle cx="-17" cy="24" r="22"/><circle cx="-27" cy="-9" r="22"/></g>
+      <g fill="#e46b87"><circle cx="0" cy="-28" r="22"/><circle cx="27" cy="-9" r="22"/><circle cx="17" cy="24" r="22"/><circle cx="-17" cy="24" r="22"/><circle cx="-27" cy="-9" r="22"/></g>
       <circle r="16" fill="#f7d9ae"/>
     </g>
     <g transform="translate(300 88)">
-      <g fill="#b85c6b"><circle cx="0" cy="-30" r="24"/><circle cx="29" cy="-10" r="24"/><circle cx="18" cy="26" r="24"/><circle cx="-18" cy="26" r="24"/><circle cx="-29" cy="-10" r="24"/></g>
+      <g fill="#c93e5d"><circle cx="0" cy="-30" r="24"/><circle cx="29" cy="-10" r="24"/><circle cx="18" cy="26" r="24"/><circle cx="-18" cy="26" r="24"/><circle cx="-29" cy="-10" r="24"/></g>
       <circle r="17" fill="#f6cf9c"/>
     </g>
     <g transform="translate(370 100)">
-      <g fill="#d98a97"><circle cx="0" cy="-28" r="22"/><circle cx="27" cy="-9" r="22"/><circle cx="17" cy="24" r="22"/><circle cx="-17" cy="24" r="22"/><circle cx="-27" cy="-9" r="22"/></g>
+      <g fill="#e46b87"><circle cx="0" cy="-28" r="22"/><circle cx="27" cy="-9" r="22"/><circle cx="17" cy="24" r="22"/><circle cx="-17" cy="24" r="22"/><circle cx="-27" cy="-9" r="22"/></g>
       <circle r="16" fill="#f7d9ae"/>
     </g>
     <g transform="translate(450 130)">
-      <g fill="#c96a7d"><circle cx="0" cy="-26" r="20"/><circle cx="25" cy="-8" r="20"/><circle cx="15" cy="22" r="20"/><circle cx="-15" cy="22" r="20"/><circle cx="-25" cy="-8" r="20"/></g>
+      <g fill="#d64d6d"><circle cx="0" cy="-26" r="20"/><circle cx="25" cy="-8" r="20"/><circle cx="15" cy="22" r="20"/><circle cx="-15" cy="22" r="20"/><circle cx="-25" cy="-8" r="20"/></g>
       <circle r="15" fill="#f3c9a3"/>
     </g>
     <g fill="#f2efe6"><circle cx="195" cy="175" r="11"/><circle cx="405" cy="175" r="11"/><circle cx="265" cy="140" r="9"/><circle cx="335" cy="140" r="9"/></g>
@@ -50,6 +50,6 @@
   <path d="M300 300 L210 410 Q300 440 390 410 Z" fill="url(#wrap)" stroke="#e0d2c7" stroke-width="2"/>
   <path d="M300 300 L210 410 Q300 440 390 410 Z" fill="none" stroke="#d8c6b8" stroke-width="2" opacity="0.6"/>
   <path d="M250 355 Q300 375 350 355" fill="none" stroke="#cbb9a9" stroke-width="2"/>
-  <rect x="266" y="382" width="68" height="26" rx="6" fill="#b45668" opacity="0.9"/>
+  <rect x="266" y="382" width="68" height="26" rx="6" fill="#c93e5d" opacity="0.95"/>
   <text x="300" y="399" font-family="Georgia, serif" font-size="12" fill="#fff" text-anchor="middle">ЦВЕТЫ</text>
 </svg>

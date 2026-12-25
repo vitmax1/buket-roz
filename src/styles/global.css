@@ -37,18 +37,18 @@
 }
 
 :root {
-  --cream: #fbf7f3;
+  --cream: #fff8f4;
   --paper: #ffffff;
-  --ink: #2d3a31;
-  --muted: #6b756c;
-  --line: #e8ded6;
-  --rose: #b45668;
-  --rose-dark: #8e3d4d;
-  --rose-soft: #f6e7e9;
-  --green: #3f5b45;
-  --green-soft: #e8efe7;
+  --ink: #2c3a31;
+  --muted: #626e64;
+  --line: #f0dcd6;
+  --rose: #c93e5d;
+  --rose-dark: #a32d4b;
+  --rose-soft: #fde8ed;
+  --green: #3b6e4c;
+  --green-soft: #e5f3e8;
   --radius: 16px;
-  --shadow: 0 10px 30px rgba(45, 58, 49, 0.07);
+  --shadow: 0 10px 30px rgba(120, 45, 65, 0.08);
 }
 
 * {
@@ -142,7 +142,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(251, 247, 243, 0.95);
+  background: rgba(255, 248, 244, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -246,6 +246,7 @@ img {
 /* Hero */
 .hero {
   padding: 72px 0 56px;
+  background: radial-gradient(ellipse 60% 80% at 82% 30%, rgba(253, 232, 237, 0.85), transparent 70%);
 }
 .hero-grid {
   display: grid;
@@ -289,6 +290,8 @@ img {
   left: 20px;
   bottom: 20px;
   background: var(--paper);
+  color: var(--rose-dark);
+  font-weight: 600;
   padding: 10px 16px;
   border-radius: 999px;
   font-size: 0.95rem;
@@ -393,8 +396,8 @@ img {
   position: absolute;
   top: 14px;
   left: 14px;
-  background: var(--paper);
-  color: var(--rose-dark);
+  background: var(--rose);
+  color: #fff;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 1rem;
@@ -459,8 +462,8 @@ img {
 }
 .chip:hover,
 .chip.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--rose);
+  border-color: var(--rose);
   color: #fff;
 }
 
@@ -632,12 +635,12 @@ img {
 
 /* Footer */
 .site-footer {
-  background: var(--ink);
-  color: #e7ece7;
+  background: #3a2930;
+  color: #f8eff0;
   padding: 56px 0 28px;
 }
 .site-footer a {
-  color: #e7ece7;
+  color: #f8eff0;
 }
 .footer-grid {
   display: grid;
@@ -660,7 +663,7 @@ img {
   margin-top: 40px;
   padding-top: 20px;
   font-size: 0.9rem;
-  color: #a9b4ab;
+  color: #d0b8be;
 }
 
 .thanks {
@@ -721,7 +724,7 @@ img {
 }
 .footer-description {
   margin-top: 14px;
-  color: #a9b4ab;
+  color: #d0b8be;
   max-width: 26em;
 }
 .site-footer .brand {

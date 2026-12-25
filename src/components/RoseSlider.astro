@@ -1,4 +1,6 @@
 ---
+import ResponsiveImage from './ResponsiveImage.astro';
+
 interface Props {
   id: string;
   images: string[];
@@ -8,6 +10,7 @@ interface Props {
 const { id, images, title } = Astro.props;
 const photos = images.length ? images : ['/images/bouquet.svg'];
 const name = `slider-${id}`;
+const sizes = '(max-width: 900px) calc(100vw - 40px), 556px';
 ---
 
 <div class="slider">
@@ -26,12 +29,12 @@ const name = `slider-${id}`;
     <div class="slider-track">
       {photos.map((src, index) => (
         <div class="slider-slide">
-          <img
+          <ResponsiveImage
             src={src}
             alt={`${title} — фото ${index + 1}`}
-            width="600"
-            height="450"
+            sizes={sizes}
             loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : undefined}
           />
         </div>
       ))}

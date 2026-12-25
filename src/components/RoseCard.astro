@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatPrice, site } from '../data/site';
+import ResponsiveImage from './ResponsiveImage.astro';
 
 interface Props {
   rose: CollectionEntry<'roseCounts'>;
@@ -17,12 +18,11 @@ const orderHref = `${site.telegram}?text=${encodeURIComponent(`Здравств�
 <article class="card">
   <div class="card-media-wrap">
     <a class="card-media" href={href} aria-label={data.title}>
-      <img
+      <ResponsiveImage
         src={cover}
         alt={data.title}
+        sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 900px) calc((100vw - 64px) / 2), 568px"
         loading="lazy"
-        width="600"
-        height="450"
         class={hasPhoto ? undefined : 'hue-tint'}
         style={hasPhoto ? undefined : `--hue:${data.hue}deg`}
       />

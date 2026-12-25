@@ -4,14 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node scripts/copy-decap.mjs",
+    "predev": "node scripts/copy-decap.mjs && node scripts/generate-image-map.mjs",
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node scripts/copy-decap.mjs && astro build",
+    "prebuild": "node scripts/copy-decap.mjs && node scripts/generate-image-map.mjs",
+    "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "admin": "decap-server",
-    "sync-admin": "node scripts/copy-decap.mjs"
+    "sync-admin": "node scripts/copy-decap.mjs && node scripts/generate-image-map.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

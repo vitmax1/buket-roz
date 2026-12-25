@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { postCategories, categoryName, formatDate, site } from '../../../data/site';
 import { articleSchema, breadcrumbs } from '../../../lib/schema';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 
 export async function getStaticPaths() {
   const posts: CollectionEntry<'posts'>[] = await getCollection('posts');
@@ -37,11 +38,10 @@ const crumbs = breadcrumbs([
         <p class="eyebrow">{category} · <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time></p>
         <h1>{entry.data.title}</h1>
         <p class="lead lead-article">{entry.data.description}</p>
-        <img
+        <ResponsiveImage
           src={site.ogImage}
           alt={entry.data.title}
-          width="600"
-          height="450"
+          sizes="(max-width: 900px) calc(100vw - 40px), 828px"
           class="hue-tint"
           style={`--hue:${entry.data.hue}deg`}
         />

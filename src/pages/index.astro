@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import RoseCard from '../components/RoseCard.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 import { absoluteUrl, site } from '../data/site';
 
 const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
@@ -50,7 +51,13 @@ const itemList = {
         <p class="hero-note">Самовывоз бесплатно · Работаем ежедневно, 09:00–21:00</p>
       </div>
       <div class="hero-figure">
-        <img src={site.ogImage} alt={`Букет от ${site.name}`} width="600" height="660" />
+        <ResponsiveImage
+          src={site.ogImage}
+          alt={`Букет от ${site.name}`}
+          sizes="(max-width: 900px) calc(100vw - 40px), 497px"
+          loading="eager"
+          fetchpriority="high"
+        />
         <span class="hero-badge">Доставка в день заказа</span>
       </div>
     </div>
