@@ -22,6 +22,8 @@ const orderHref = `${site.telegram}?text=${encodeURIComponent(`Здравств�
         src={cover}
         alt={data.title}
         sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 900px) calc((100vw - 64px) / 2), 568px"
+        aspectRatio={4 / 3}
+        mobileSizes="(max-width: 620px) calc(100vw - 40px), calc((100vw - 64px) / 2)"
         loading="lazy"
         class={hasPhoto ? undefined : 'hue-tint'}
         style={hasPhoto ? undefined : `--hue:${data.hue}deg`}

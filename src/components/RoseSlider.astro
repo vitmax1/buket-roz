@@ -10,7 +10,8 @@ interface Props {
 const { id, images, title } = Astro.props;
 const photos = images.length ? images : ['/images/bouquet.svg'];
 const name = `slider-${id}`;
-const sizes = '(max-width: 900px) calc(100vw - 40px), 556px';
+const sizes = '556px';
+const mobileSizes = 'calc(100vw - 40px)';
 ---
 
 <div class="slider">
@@ -33,6 +34,11 @@ const sizes = '(max-width: 900px) calc(100vw - 40px), 556px';
             src={src}
             alt={`${title} — фото ${index + 1}`}
             sizes={sizes}
+            aspectRatio={4 / 5}
+            mobileSizes={mobileSizes}
+            mobileAspectRatio={4 / 3}
+            smallSizes={mobileSizes}
+            smallAspectRatio={1}
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchpriority={index === 0 ? 'high' : undefined}
           />
