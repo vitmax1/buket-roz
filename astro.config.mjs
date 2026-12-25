@@ -12,7 +12,8 @@ export default defineConfig({
   output: 'static',
   compressHTML: true,
   build: {
-    inlineStylesheets: 'auto',
+    // CSS ~3,5 KiB gzip: инлайним, чтобы убрать дополнительный хоп из критического пути
+    inlineStylesheets: 'always',
   },
   integrations: [
     sitemap({

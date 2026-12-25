@@ -22,6 +22,11 @@ interface Props {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fff8f4" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Шрифты начинают грузиться сразу вместе с HTML, не дожидаясь CSS -->
+    <link rel="preload" href="/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <Seo {...Astro.props} />
   </head>
   <body>
