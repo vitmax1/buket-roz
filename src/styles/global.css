@@ -101,10 +101,35 @@ p {
 }
 a {
   color: var(--rose-dark);
-  text-decoration: none;
+  /* WCAG 1.4.1: ссылка в тексте отличается не только цветом */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 a:hover {
   color: var(--rose);
+  text-decoration-thickness: 2px;
+}
+/* Отдельные элементы интерфейса (кнопки, навигация, карточки) не подчёркиваются */
+.brand,
+.main-nav a,
+.header-phone,
+.btn,
+.chip,
+.card-media,
+.card-body h3 a,
+.category-card,
+.skip-link {
+  text-decoration: none;
+}
+.brand:hover,
+.main-nav a:hover,
+.btn:hover,
+.chip:hover,
+.card-media:hover,
+.card-body h3 a:hover,
+.category-card:hover {
+  text-decoration: none;
 }
 
 img {
