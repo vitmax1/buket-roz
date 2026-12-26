@@ -120,6 +120,7 @@ a:hover {
 .card-body h3 a,
 .category-card,
 .category-card h3 a,
+.site-footer a,
 .skip-link {
   text-decoration: none;
 }
@@ -130,7 +131,8 @@ a:hover {
 .card-media:hover,
 .card-body h3 a:hover,
 .category-card:hover,
-.category-card h3 a:hover {
+.category-card h3 a:hover,
+.site-footer a:hover {
   text-decoration: none;
 }
 
@@ -668,6 +670,9 @@ img {
 }
 .site-footer a {
   color: #f8eff0;
+}
+.site-footer a:hover {
+  color: #f9c6d0;
 }
 .footer-grid {
   display: grid;
