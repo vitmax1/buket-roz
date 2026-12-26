@@ -39,11 +39,11 @@
 :root {
   --cream: #fff8f4;
   --paper: #ffffff;
-  --ink: #2c3a31;
-  --muted: #626e64;
+  --ink: #243127;
+  --muted: #4e5a51;
   --line: #f0dcd6;
-  --rose: #c93e5d;
-  --rose-dark: #a32d4b;
+  --rose: #c23251;
+  --rose-dark: #962740;
   --rose-soft: #fde8ed;
   --green: #3b6e4c;
   --green-soft: #e5f3e8;
@@ -119,6 +119,7 @@ a:hover {
 .card-media,
 .card-body h3 a,
 .category-card,
+.category-card h3 a,
 .skip-link {
   text-decoration: none;
 }
@@ -128,7 +129,8 @@ a:hover {
 .chip:hover,
 .card-media:hover,
 .card-body h3 a:hover,
-.category-card:hover {
+.category-card:hover,
+.category-card h3 a:hover {
   text-decoration: none;
 }
 

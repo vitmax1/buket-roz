@@ -34,7 +34,7 @@
       <circle r="16" fill="#f7d9ae"/>
     </g>
     <g transform="translate(300 88)">
-      <g fill="#c93e5d"><circle cx="0" cy="-30" r="24"/><circle cx="29" cy="-10" r="24"/><circle cx="18" cy="26" r="24"/><circle cx="-18" cy="26" r="24"/><circle cx="-29" cy="-10" r="24"/></g>
+      <g fill="#c23251"><circle cx="0" cy="-30" r="24"/><circle cx="29" cy="-10" r="24"/><circle cx="18" cy="26" r="24"/><circle cx="-18" cy="26" r="24"/><circle cx="-29" cy="-10" r="24"/></g>
       <circle r="17" fill="#f6cf9c"/>
     </g>
     <g transform="translate(370 100)">
@@ -50,6 +50,6 @@
   <path d="M300 300 L210 410 Q300 440 390 410 Z" fill="url(#wrap)" stroke="#e0d2c7" stroke-width="2"/>
   <path d="M300 300 L210 410 Q300 440 390 410 Z" fill="none" stroke="#d8c6b8" stroke-width="2" opacity="0.6"/>
   <path d="M250 355 Q300 375 350 355" fill="none" stroke="#cbb9a9" stroke-width="2"/>
-  <rect x="266" y="382" width="68" height="26" rx="6" fill="#c93e5d" opacity="0.95"/>
+  <rect x="266" y="382" width="68" height="26" rx="6" fill="#c23251" opacity="0.95"/>
   <text x="300" y="399" font-family="Georgia, serif" font-size="12" fill="#fff" text-anchor="middle">ЦВЕТЫ</text>
 </svg>
