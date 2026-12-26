@@ -23,10 +23,16 @@ interface Props {
     <meta name="theme-color" content="#fff8f4" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Шрифты начинают грузиться сразу вместе с HTML, не дожидаясь CSS -->
+    <link rel="preload" href="/fonts/advent-pro-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/great-vibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/advent-pro-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- ОТКАТ: чтобы вернуть Manrope + Cormorant Garamond, замените 4 строки выше на эти:
     <link rel="preload" href="/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    -->
     <Seo {...Astro.props} />
     <slot name="head" />
   </head>

@@ -40,7 +40,7 @@ npm run preview
 | Шаблон конфига админки | `src/admin/config.template.yml` | Нет (тех. настройка) |
 | OAuth-прокси админки | `oauth-proxy/index.js`, `wrangler.auth.toml` | Нет (код) |
 | Стили | `src/styles/global.css` | Нет (код) |
-| Шрифты (Cormorant Garamond, Manrope) | `public/fonts/*.woff2` | Нет (локальные файлы) |
+| Шрифты (Advent Pro, Great Vibes; старые пары тоже лежат рядом) | `public/fonts/*.woff2`, переменные `--font-body` / `--font-heading` в `src/styles/global.css` | Нет (локальные файлы) |
 
 `public/admin/config.yml` и JS-файлы админки **генерируются автоматически** скриптом `scripts/copy-decap.mjs` из шаблона и `site.json`, поэтому вручную их редактировать не нужно.
 
@@ -99,6 +99,7 @@ npm run preview
 - Заявки принимаются через Telegram, WhatsApp и телефон — кнопки «Заказать» на карточках открывают Telegram с готовым текстом.
 - Включите в Cloudflare «Always Use HTTPS» и Brotli.
 - Страница `/privacy/` — заполните её под свой статус (ИП/самозанятый).
+- **Откат шрифтов:** в `src/styles/global.css` в `:root` замените `--font-body` и `--font-heading` на закомментированные значения (`Manrope` + `Cormorant Garamond`), а в `src/layouts/Base.astro` раскомментируйте старый блок `preload` вместо нового. Все старые WOFF2 файлы остались в `public/fonts/`.
 - Фото на сайте отдаются адаптивно (`srcset` + `sizes`, WebP): на мобильных браузер скачивает вариант под ширину экрана, а не исходный файл. Скрипт `scripts/generate-image-map.mjs` перед `dev`/`build` пересобирает `src/data/image-map.ts` из всех растровых файлов в `public/images/`, поэтому новые фото из админки сразу попадают в оптимизацию.
 - Не меняйте `slug` у страниц букетов после публикации: ссылки на него уже зашиты в контенте. Если всё же меняете — обновите ссылки в статьях.
 - Демо-цены, тексты и контакты в контенте — заглушки, замените их в админке.
