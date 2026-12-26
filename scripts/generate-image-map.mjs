@@ -16,7 +16,8 @@ function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) result.push(...walk(full));
-    else if (/\.(jpe?g|png|webp|avif)$/i.test(entry.name)) result.push(full);
+    // Логотип шапки — служебный актив, не фото контента, не включаем в карту srcset
+    else if (entry.name !== 'brand-mark.png' && /\.(jpe?g|png|webp|avif)$/i.test(entry.name)) result.push(full);
   }
   return result.sort();
 }

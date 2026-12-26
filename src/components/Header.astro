@@ -13,7 +13,7 @@ const links = [
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={`${site.name} — на главную`}>
-      <span class="brand-mark" aria-hidden="true">✿</span>
+      <img class="brand-mark" src={site.brandMark || '/images/brand-mark.png'} alt="" width="64" height="64" aria-hidden="true" />
       <span>{site.name}</span>
     </a>
 

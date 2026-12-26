@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div>
         <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">✿</span>
+          <img class="brand-mark" src={site.brandMark || '/images/brand-mark.png'} alt="" width="64" height="64" aria-hidden="true" />
           <span>{site.name}</span>
         </a>
         <p class="footer-description">{site.description}</p>

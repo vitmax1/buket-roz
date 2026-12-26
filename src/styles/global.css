@@ -280,14 +280,10 @@ img {
   color: var(--ink);
 }
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--rose-soft);
-  display: grid;
-  place-items: center;
-  color: var(--rose);
-  font-size: 1.2rem;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex: none;
 }
 .main-nav {
   display: flex;

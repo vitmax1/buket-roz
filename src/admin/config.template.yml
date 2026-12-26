@@ -103,6 +103,7 @@ collections:
           - { label: 'Часы для микроразметки (Mo-Su 09:00-21:00)', name: 'openingHours', widget: 'string' }
           - { label: 'Ценовой диапазон', name: 'priceRange', widget: 'string' }
           - { label: 'Картинка для соцсетей (/images/…)', name: 'ogImage', widget: 'string' }
+          - { label: 'Логотип в шапке (PNG 64×64, /images/…)', name: 'brandMark', widget: 'string' }
           - { label: 'SEO-заголовок каталога роз', name: 'catalogSeoTitle', widget: 'string' }
           - { label: 'SEO-описание каталога роз', name: 'catalogSeoDescription', widget: 'text' }
           - { label: 'SEO-заголовок блога', name: 'blogSeoTitle', widget: 'string' }
