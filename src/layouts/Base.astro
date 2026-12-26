@@ -22,12 +22,18 @@ interface Props {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fff8f4" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Шрифты начинают грузиться сразу вместе с HTML, не дожидаясь CSS -->
+    <!-- Шрифты начинают грузиться сразу вместе с HTML, не дожидаясь CSS.
+         Great Vibes не предзагружаем: он нужен только для .badge ниже первого экрана. -->
+    <link rel="preload" href="/fonts/commissioner-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bona-nova-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bona-nova-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- ОТКАТ:.prev вариант (Advent Pro + Great Vibes в заголовках):
     <link rel="preload" href="/fonts/advent-pro-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/great-vibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/advent-pro-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- ОТКАТ: чтобы вернуть Manrope + Cormorant Garamond, замените 4 строки выше на эти:
+    ИЛИ исходный вариант (Manrope + Cormorant Garamond):
     <link rel="preload" href="/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
