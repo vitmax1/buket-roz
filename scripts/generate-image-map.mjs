@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(fileURLToPath(import.meta.url)).replace(/[\\/]scripts$/, '');
 const imagesDir = join(root, 'public', 'images');
 const outFile = join(root, 'src', 'data', 'image-map.ts');
+// Служебные иконки интерфейса, не фото контента
+const excluded = new Set(['brand-mark.png', 'rose.png']);
 
 /** Абсолютный путь к public/images в формате с прямыми слэшами (для JS-импортов). */
 function toPosix(p) {
@@ -16,8 +18,7 @@ function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) result.push(...walk(full));
-    // Логотип шапки — служебный актив, не фото контента, не включаем в карту srcset
-    else if (entry.name !== 'brand-mark.png' && /\.(jpe?g|png|webp|avif)$/i.test(entry.name)) result.push(full);
+    else if (!excluded.has(entry.name) && /\.(jpe?g|png|webp|avif)$/i.test(entry.name)) result.push(full);
   }
   return result.sort();
 }
