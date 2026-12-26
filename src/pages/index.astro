@@ -4,6 +4,31 @@ import Base from '../layouts/Base.astro';
 import RoseCard from '../components/RoseCard.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
 import { absoluteUrl, site } from '../data/site';
+import {
+  buildVariants,
+  DEFAULT_WIDTHS,
+  DESKTOP_QUALITY,
+  MOBILE_MAX_WIDTH,
+  MOBILE_QUALITY,
+  resolveImage,
+  targetWidths,
+} from '../lib/responsive-image';
+
+// Предзагрузка LCP-картинки: те же варианты, что отдаёт <picture> в баннере,
+// чтобы браузер не скачал изображение дважды.
+const heroImage = resolveImage(site.ogImage);
+const heroAspect = 4 / 4.4;
+const heroMobile = heroImage
+  ? await buildVariants(
+      heroImage,
+      targetWidths(heroImage, DEFAULT_WIDTHS, MOBILE_MAX_WIDTH),
+      heroAspect,
+      MOBILE_QUALITY,
+    )
+  : undefined;
+const heroDesktop = heroImage
+  ? await buildVariants(heroImage, targetWidths(heroImage, DEFAULT_WIDTHS), heroAspect, DESKTOP_QUALITY)
+  : undefined;
 
 const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
 const featured = roses.sort((a, b) => a.data.count - b.data.count);
@@ -36,6 +61,28 @@ const itemList = {
 ---
 
 <Base schema={itemList}>
+  {heroMobile && heroDesktop && (
+    <Fragment slot="head">
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 900px)"
+        href={heroMobile.fallback}
+        imagesrcset={heroMobile.srcset}
+        imagesizes="calc(100vw - 40px)"
+        fetchpriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media="(min-width: 901px)"
+        href={heroDesktop.fallback}
+        imagesrcset={heroDesktop.srcset}
+        imagesizes="497px"
+        fetchpriority="high"
+      />
+    </Fragment>
+  )}
   <section class="hero">
     <div class="container hero-grid">
       <div>

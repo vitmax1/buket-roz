@@ -1,8 +1,16 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
-import { imageMap } from '../data/image-map';
-import { publicImageSize } from '../lib/responsive-image';
+import {
+  buildVariants,
+  DEFAULT_WIDTHS,
+  DESKTOP_QUALITY,
+  MOBILE_MAX_WIDTH,
+  MOBILE_QUALITY,
+  publicImageSize,
+  resolveImage,
+  targetWidths,
+  type VariantSet,
+} from '../lib/responsive-image';
 
 interface Props {
   src: string;
@@ -39,75 +47,37 @@ const {
   mobileAspectRatio,
   smallSizes,
   smallAspectRatio,
-  mobileMaxWidth = 480,
-  widths = [320, 372, 440, 480, 520, 600, 736],
-  quality = 80,
-  mobileQuality = 70,
+  mobileMaxWidth = MOBILE_MAX_WIDTH,
+  widths = DEFAULT_WIDTHS,
+  quality = DESKTOP_QUALITY,
+  mobileQuality = MOBILE_QUALITY,
   loading = 'lazy',
   fetchpriority,
   class: className,
   style,
 } = Astro.props;
 
-const mapped: ImageMetadata | undefined = imageMap[src];
+const mapped: ImageMetadata | undefined = resolveImage(src);
 const natural = mapped
   ? { width: mapped.width, height: mapped.height }
   : await publicImageSize(src);
-
-interface VariantSet {
-  srcset: string;
-  fallback: string;
-  width: number;
-  height: number;
-}
-
-/** Генерирует WebP-варианты, обрезанные под реальное соотношение сторон блока. */
-async function buildVariants(
-  image: ImageMetadata,
-  targetWidths: number[],
-  ratio: number | undefined,
-  q: number,
-): Promise<VariantSet> {
-  const variants = await Promise.all(
-    targetWidths.map(async (width) => {
-      const height = ratio ? Math.round(width / ratio) : undefined;
-      const result = await getImage({
-        src: image,
-        width,
-        ...(height ? { height, fit: 'cover', position: 'centre' } : {}),
-        format: 'webp',
-        quality: q,
-      });
-      return { width, url: result.src };
-    }),
-  );
-  const last = variants[variants.length - 1];
-  return {
-    srcset: variants.map((v) => `${v.url} ${v.width}w`).join(', '),
-    fallback: last.url,
-    width: last.width,
-    height: ratio ? Math.round(last.width / ratio) : Math.round(last.width * image.height / image.width),
-  };
-}
 
 let desktop: VariantSet | undefined;
 let mobile: VariantSet | undefined;
 let small: VariantSet | undefined;
 
 if (mapped) {
-  const allWidths = Array.from(
-    new Set([...widths.filter((w) => w < mapped.width), mapped.width]),
-  ).sort((a, b) => a - b);
-  const mobileWidths = allWidths.filter((w) => w <= Math.min(mobileMaxWidth, mapped.width));
+  const allWidths = targetWidths(mapped, widths);
+  const narrowWidths = targetWidths(mapped, widths, mobileMaxWidth);
 
   desktop = await buildVariants(mapped, allWidths, aspectRatio, quality);
   const mobileRatio = mobileAspectRatio ?? aspectRatio;
   if (mobileSizes || mobileAspectRatio) {
-    mobile = await buildVariants(mapped, mobileWidths, mobileRatio, mobileQuality);
+    mobile = await buildVariants(mapped, narrowWidths, mobileRatio, mobileQuality);
   }
   const smallRatio = smallAspectRatio ?? mobileRatio;
   if (smallSizes || smallAspectRatio) {
-    small = await buildVariants(mapped, mobileWidths, smallRatio, mobileQuality);
+    small = await buildVariants(mapped, narrowWidths, smallRatio, mobileQuality);
   }
 }
 
