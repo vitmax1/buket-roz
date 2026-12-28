@@ -622,7 +622,7 @@ img {
   border-radius: var(--radius);
   margin: 24px 0;
 }
-/* Таблицы в статьях: аккуратный вид и горизонтальная прокрутка без обёртки в Markdown */
+/* Таблицы в статьях: аккуратный вид, обжим по колонкам и горизонтальная прокрутка без обёртки в Markdown */
 .prose table {
   display: block;
   width: max-content;
