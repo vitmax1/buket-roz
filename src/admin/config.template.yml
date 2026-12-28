@@ -73,9 +73,11 @@ collections:
         name: 'category'
         widget: 'select'
         options:
-          - { label: 'Советы', value: 'sovety' }
-          - { label: 'Уход за цветами', value: 'ukhod' }
-          - { label: 'Доставка', value: 'dostavka' }
+          - { label: 'Значение роз', value: 'znachenie' }
+          - { label: 'Выбор букета', value: 'sovety' }
+          - { label: 'Уход за розами', value: 'ukhod' }
+          - { label: 'Доставка и заказ', value: 'dostavka' }
+          - { label: 'Праздники и поводы', value: 'povody' }
           - { label: 'Новости', value: 'novosti' }
       - { label: 'Дата публикации', name: 'pubDate', widget: 'datetime', dateFormat: 'YYYY-MM-DD' }
       - { label: 'Оттенок изображения (0–360)', name: 'hue', widget: 'number', valueType: 'int', min: 0, max: 360, default: 0 }

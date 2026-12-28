@@ -1,9 +1,16 @@
 node_modules/
 dist/
 .astro/
+.wrangler/
 .dev.vars
+.env
+.env.*
+!.env.example
 .DS_Store
 *.log
 
 # Админка (JS и config.yml) генерируется из src/admin/config.template.yml
 public/admin/*
+
+# Внутренние рабочие документы: семантическое ядро, планы, статусы
+seo/

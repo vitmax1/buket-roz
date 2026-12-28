@@ -61,8 +61,8 @@ npm run preview
 
 1. Создайте приватный GitHub-репозиторий и запушьте туда проект.
 2. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App:
-   - Homepage URL: `https://ваш-домен.ru`
-   - Authorization callback URL: `https://ваш-домен.ru/admin/`
+   - Homepage URL: `https://rozasto.ru`
+   - Authorization callback URL: `https://rozasto.ru/admin/`
 3. При деплое задайте переменные окружения (они подставятся в конфиг админки):
    - `GITHUB_REPO` — например `owner/repo`;
    - `GITHUB_CLIENT_ID` — Client ID из OAuth-приложения.
