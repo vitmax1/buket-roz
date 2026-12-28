@@ -622,6 +622,48 @@ img {
   border-radius: var(--radius);
   margin: 24px 0;
 }
+/* Таблицы в статьях: аккуратный вид и горизонтальная прокрутка без обёртки в Markdown */
+.prose table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.prose thead th,
+.prose tbody td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.prose thead th {
+  background: var(--rose-soft);
+  color: var(--rose-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.prose tbody td:first-child {
+  font-weight: 600;
+}
+.prose tbody tr:nth-child(even) td {
+  background: var(--cream);
+}
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+.prose th:not(:last-child),
+.prose td:not(:last-child) {
+  border-right: 1px solid var(--line);
+}
 .post-meta {
   color: var(--muted);
   font-size: 1rem;
@@ -915,6 +957,30 @@ img {
   }
   .section {
     padding: 24px 0;
+  }
+  .prose table {
+    min-width: 460px;
+    font-size: 0.875rem;
+    border-radius: 10px;
+  }
+  .prose thead th,
+  .prose tbody td {
+    padding: 10px 12px;
+  }
+  .prose thead th:first-child,
+  .prose tbody td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--paper);
+    box-shadow: 1px 0 0 var(--line);
+  }
+  .prose thead th:first-child {
+    z-index: 2;
+    background: var(--rose-soft);
+  }
+  .prose tbody tr:nth-child(even) td:first-child {
+    background: var(--cream);
   }
 }
 .section-head p.eyebrow {
