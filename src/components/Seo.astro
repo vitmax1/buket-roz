@@ -1,5 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import { absoluteUrl, site } from '../data/site';
+import { offerCatalogSchema } from '../lib/schema';
+
+const roses = await getCollection('roseCounts');
 
 interface Props {
   title?: string;
@@ -30,7 +34,7 @@ const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': ['Organization', 'LocalBusiness'],
+      '@type': ['Organization', 'LocalBusiness', 'Florist'],
       '@id': `${site.url}/#organization`,
       name: site.name,
       legalName: site.legalName,
@@ -62,6 +66,7 @@ const graph = {
       openingHours: site.openingHours,
       priceRange: site.priceRange,
       sameAs: [site.telegram, site.whatsapp],
+      hasOfferCatalog: offerCatalogSchema(roses),
     },
     {
       '@type': 'WebSite',

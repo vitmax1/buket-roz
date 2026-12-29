@@ -29,9 +29,62 @@ export function productSchema(rose: CollectionEntry<'roseCounts'>, image = site.
       price: rose.data.price,
       priceCurrency: 'RUB',
       availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
       url: `${site.url}/bukety-iz-roz/${rose.id}/`,
       seller: { '@id': `${site.url}/#organization` },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: 500, currency: 'RUB' },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressLocality: site.city,
+          addressRegion: site.region,
+          addressCountry: 'RU',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1.5, unitCode: 'HUR' },
+        },
+      },
     },
+  };
+}
+
+export function faqSchema(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
+export function offerCatalogSchema(
+  roses: CollectionEntry<'roseCounts'>[],
+) {
+  return {
+    '@type': 'OfferCatalog',
+    name: 'Букеты из эквадорских роз в Омске',
+    itemListElement: [...roses]
+      .sort((a, b) => a.data.count - b.data.count)
+      .map((rose) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: rose.data.title,
+          url: `${site.url}/bukety-iz-roz/${rose.id}/`,
+          image: absoluteUrl(rose.data.images?.[0] ?? site.ogImage),
+          brand: { '@type': 'Brand', name: site.name },
+        },
+        price: rose.data.price,
+        priceCurrency: 'RUB',
+        availability: 'https://schema.org/InStock',
+        url: `${site.url}/bukety-iz-roz/${rose.id}/`,
+        seller: { '@id': `${site.url}/#organization` },
+      })),
   };
 }
 

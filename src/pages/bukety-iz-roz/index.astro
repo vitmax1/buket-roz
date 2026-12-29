@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import RoseCard from '../../components/RoseCard.astro';
 import { site } from '../../data/site';
-import { breadcrumbs } from '../../lib/schema';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
 
 const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
 const sorted = roses.sort((a, b) => a.data.count - b.data.count);
@@ -11,12 +11,30 @@ const crumbs = breadcrumbs([
   { name: 'Главная', url: '/' },
   { name: 'Букеты из роз', url: '/bukety-iz-roz/' },
 ]);
+
+const faq = [
+  {
+    question: 'Почему в каталоге только 25, 51, 75 и 101 роза?',
+    answer:
+      'Это четыре проверенных формата под разные поводы: 25 роз — универсальный подарок, 51 — признание, 75 — торжество, 101 — самый масштабный жест. Мы не делаем другие количества, чтобы каждый букет выглядел собранным, а не «добрым».',
+  },
+  {
+    question: 'Откуда у вас розы?',
+    answer:
+      'Все букеты — из эквадорских роз. Высокогорный климат Эквадора даёт крупные бутоны, плотные лепестки и крепкие стебли, поэтому букеты выглядят объёмно и долго стоят в вазе.',
+  },
+  {
+    question: 'Можно ли доставить букет к определённому времени?',
+    answer:
+      'Да. Сборка идёт после подтверждения заказа, доставка по Омску — в течение 1,5 часов. Укажите удобное время в заявке, и мы привезём букет к нужному часу.',
+  },
+];
 ---
 
 <Base
   title={site.catalogSeoTitle}
   description={site.catalogSeoDescription}
-  schema={crumbs}
+  schema={[crumbs, faqSchema(faq)]}
 >
   <div class="container breadcrumbs"><a href="/">Главная</a><span>/</span>Букеты из роз</div>
   <div class="container page-intro">
@@ -31,18 +49,16 @@ const crumbs = breadcrumbs([
       </div>
       <section class="faq-section form-hint--spaced">
         <h2 class="h-faq">Частые вопросы о форматах</h2>
-        <div class="faq-item">
-          <h3 class="faq-question">Почему в каталоге только 25, 51, 75 и 101 роза?</h3>
-          <p>Это четыре проверенных формата под разные поводы: 25 роз — универсальный подарок, 51 — признание, 75 — торжество, 101 — самый масштабный жест. Мы не делаем другие количества, чтобы каждый букет выглядел собранным, а не «добрым».</p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-question">Откуда у вас розы?</h3>
-          <p>Все букеты — из эквадорских роз. высокогорный климат Эквадора даёт крупные бутоны, плотные лепестки и крепкие стебли, поэтому букеты выглядят объёмно и долго стоят в вазе. Подробнее — в <a href="/blog/znachenie/ekvadorskie-rozy-sravnenie/">статье об эквадорских розах</a>.</p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-question">Можно ли доставить букет к определённому времени?</h3>
-          <p>Да. Сборка идёт после подтверждения заказа, доставка по Омску — в течение 1,5 часов. Укажите удобное время в заявке, и мы привезём букет к нужному часу. Подробнее — на <a href="/contacts/#delivery">странице доставки</a>.</p>
-        </div>
+        {faq.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-question">{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
+        <p>
+          Подробнее об эквадорских розах — в <a href="/blog/znachenie/ekvadorskie-rozy-sravnenie/">статье-сравнении</a>,
+          об условиях доставки — на <a href="/contacts/#delivery">странице доставки</a>.
+        </p>
       </section>
     </div>
   </section>

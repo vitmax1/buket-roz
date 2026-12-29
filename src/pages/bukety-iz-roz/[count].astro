@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import RoseSlider from '../../components/RoseSlider.astro';
 import { formatPrice, site } from '../../data/site';
-import { breadcrumbs, productSchema } from '../../lib/schema';
+import { breadcrumbs, faqSchema, productSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
@@ -39,7 +39,7 @@ const others = allRoses
   type="product"
   image={cover}
   imageAlt={data.title}
-  schema={[productSchema(entry, cover), crumbs]}
+  schema={[productSchema(entry, cover), faqSchema(data.faq), crumbs]}
 >
   <div class="container breadcrumbs">
     <a href="/">Главная</a><span>/</span><a href="/bukety-iz-roz/">Букеты из роз</a><span>/</span>{data.title}
