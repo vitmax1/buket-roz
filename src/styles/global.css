@@ -154,10 +154,7 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--cream);
-  /* Декор: светлый контур розы как фон-бумага (убрать background-image, чтобы вернуть гладкий фон) */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c23251' stroke-opacity='.055' stroke-width='1.2'%3E%3Cpath d='M60 18c10 8 16 18 16 28 0 12-8 20-16 20s-16-8-16-20c0-10 6-20 16-28z'/%3E%3Cpath d='M60 66v34M60 82c-9-2-16-8-20-16M60 90c9-2 16-8 20-16'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
+  background: var(--cream);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 18px;
@@ -998,6 +995,28 @@ img {
 }
 .hero-grid > div { animation: heroFadeUp 0.6s ease both; }
 .hero-grid > div:nth-child(2) { animation-delay: 0.12s; }
+
+/* Одна ботаническая иллюстрация в hero вместо повторяющегося паттерна */
+.hero { position: relative; overflow: hidden; }
+.hero-grid { position: relative; z-index: 1; }
+.hero-illustration {
+  position: absolute;
+  top: -6%;
+  left: -12%;
+  width: min(720px, 70vw);
+  height: auto;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 900px) {
+  .hero-illustration { width: 480px; left: -20%; top: 0; opacity: 0.08; }
+}
+@media (max-width: 620px) {
+  .hero-illustration { display: none; }
+}
 
 /* Каллиграфический акцент в hero */
 .hero-script {
