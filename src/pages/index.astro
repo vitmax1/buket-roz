@@ -16,8 +16,8 @@ import {
 
 // Предзагрузка LCP-картинки: те же варианты, что отдаёт <picture> в баннере,
 // чтобы браузер не скачал изображение дважды.
-const heroImage = resolveImage(site.ogImage);
-const heroAspect = 4 / 4.4;
+const heroImage = resolveImage('/images/101roza-girl.webp');
+const heroAspect = 4 / 5;
 const heroMobile = heroImage
   ? await buildVariants(
       heroImage,
@@ -109,15 +109,15 @@ const itemList = {
       </div>
       <figure class="hero-photo">
         <ResponsiveImage
-          src="/images/uploads/101roses.jpg"
-          alt="Букет из 101 розы в Омске"
+          src="/images/101roza-girl.webp"
+          alt="Букет из 101 красной розы в Омске"
           sizes="(max-width: 900px) calc(100vw - 40px), 497px"
           aspectRatio={4 / 5}
           mobileSizes="calc(100vw - 40px)"
           loading="eager"
           fetchpriority="high"
         />
-        <figcaption class="hero-caption">101 эквадорская роза · красные и белые</figcaption>
+        <figcaption class="hero-caption">101 эквадорская роза · красные</figcaption>
       </figure>
     </div>
   </section>
