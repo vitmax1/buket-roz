@@ -107,18 +107,18 @@ const itemList = {
         </div>
         <p class="hero-note">Самовывоз бесплатно · Работаем ежедневно, 09:00–21:00</p>
       </div>
-      <div class="hero-figure">
+      <figure class="hero-photo">
         <ResponsiveImage
-          src={site.ogImage}
-          alt={`Букет от ${site.name}`}
+          src="/images/uploads/101roses.jpg"
+          alt="Букет из 101 розы в Омске"
           sizes="(max-width: 900px) calc(100vw - 40px), 497px"
-          aspectRatio={4 / 4.4}
+          aspectRatio={4 / 5}
           mobileSizes="calc(100vw - 40px)"
           loading="eager"
           fetchpriority="high"
         />
-        <span class="hero-badge">Доставка в день заказа</span>
-      </div>
+        <figcaption class="hero-caption">101 эквадорская роза · красные и белые</figcaption>
+      </figure>
     </div>
   </section>
 
