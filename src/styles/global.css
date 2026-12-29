@@ -154,7 +154,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  background-color: var(--cream);
+  /* Декор: светлый контур розы как фон-бумага (убрать background-image, чтобы вернуть гладкий фон) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c23251' stroke-opacity='.055' stroke-width='1.2'%3E%3Cpath d='M60 18c10 8 16 18 16 28 0 12-8 20-16 20s-16-8-16-20c0-10 6-20 16-28z'/%3E%3Cpath d='M60 66v34M60 82c-9-2-16-8-20-16M60 90c9-2 16-8 20-16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 18px;
@@ -984,4 +987,133 @@ img {
 }
 .section-head p.eyebrow {
   margin-bottom: 0.9rem;
+}
+
+/* === ДЕКОР И АКЦЕНТЫ (весь блок можно удалить целиком без последствий для контента) === */
+
+/* Мягкое появление hero при загрузке */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-grid > div { animation: heroFadeUp 0.6s ease both; }
+.hero-grid > div:nth-child(2) { animation-delay: 0.12s; }
+
+/* Каллиграфический акцент в hero */
+.hero-script {
+  font-family: var(--font-badge);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--rose);
+  margin: -6px 0 12px;
+}
+
+/* Полоса преимуществ под hero */
+.benefits-strip {
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+.benefits-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding: 22px 0;
+  list-style: none;
+}
+.benefits-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+.benefits-list svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--rose);
+}
+
+/* Декоративный разделитель между секциями */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: var(--rose);
+  opacity: 0.5;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.ornament-divider svg { width: 26px; height: 18px; flex: none; }
+
+/* «Как выбрать за 10 секунд» — 4 плитки под форматы */
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.quick-pick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.quick-pick-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.quick-pick-num {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--rose-dark);
+}
+.quick-pick-card p { margin: 0; color: var(--muted); font-size: 1rem; }
+.quick-pick-arrow { margin-top: auto; font-weight: 600; color: var(--rose-dark); }
+
+/* Водяной знак с числом роз и лёгкий зум фото на карточках */
+.card-media-wrap::after {
+  content: attr(data-count);
+  position: absolute;
+  right: 16px;
+  bottom: 6px;
+  font-family: var(--font-heading);
+  font-size: 3.6rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 2px 12px rgba(150, 39, 64, 0.35);
+  pointer-events: none;
+}
+.card-media img { transition: transform 0.45s ease; }
+.card:hover .card-media img { transform: scale(1.04); }
+
+@media (max-width: 900px) {
+  .benefits-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .benefits-list,
+  .grid-4 { grid-template-columns: 1fr; }
+  .benefits-list { gap: 12px; padding: 18px 0; }
+  .hero-script { font-size: 1.6rem; }
+  .card-media-wrap::after { font-size: 2.8rem; right: 12px; }
+}
+
+/* Уважаем системную настройку «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

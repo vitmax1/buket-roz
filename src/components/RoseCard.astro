@@ -16,7 +16,7 @@ const orderHref = `${site.telegram}?text=${encodeURIComponent(`Здравств�
 ---
 
 <article class="card">
-  <div class="card-media-wrap">
+  <div class="card-media-wrap" data-count={data.count}>
     <a class="card-media" href={href} aria-label={data.title}>
       <ResponsiveImage
         src={cover}

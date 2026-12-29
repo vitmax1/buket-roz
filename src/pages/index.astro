@@ -91,6 +91,7 @@ const itemList = {
         <p class="lead">
           Четыре проверенных формата — 25, 51, 75 и 101 роза из Эквадора. Сборка под заказ и доставка по Омску в течение 1,5 часов.
         </p>
+        <p class="hero-script" aria-hidden="true">Эквадор · Омск</p>
         <div class="btn-row btn-row--hero">
           <a class="btn btn-primary" href="/bukety-iz-roz/">Выбрать букет</a>
           <a class="btn btn-outline" href={site.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
@@ -112,6 +113,30 @@ const itemList = {
     </div>
   </section>
 
+  <!-- Полоса преимуществ (декор: можно удалить весь блок) -->
+  <section class="benefits-strip" aria-label="Преимущества">
+    <div class="container">
+      <ul class="benefits-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c4 3 6 7 6 11 0 4-2.5 7-6 7s-6-3-6-7c0-4 2-8 6-11z"/><path d="M12 21V9"/></svg>
+          <span>Розы из Эквадора</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Сборка под заказ</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <span>Доставка за 1,5 часа</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+          <span>Самовывоз бесплатно</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section section-soft">
     <div class="container">
       <div class="section-head">
@@ -127,7 +152,41 @@ const itemList = {
     </div>
   </section>
 
+  <!-- Быстрый выбор по поводу (декор: можно удалить весь блок) -->
   <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Подсказка</p>
+          <h2>Как выбрать за 10 секунд</h2>
+        </div>
+      </div>
+      <div class="grid grid-4">
+        <a class="quick-pick-card" href="/bukety-iz-roz/25-roz/">
+          <span class="quick-pick-num">25</span>
+          <p>Свидание, день рождения, «просто так»</p>
+          <span class="quick-pick-arrow">Смотреть букет →</span>
+        </a>
+        <a class="quick-pick-card" href="/bukety-iz-roz/51-roza/">
+          <span class="quick-pick-num">51</span>
+          <p>Признание в любви, годовщина</p>
+          <span class="quick-pick-arrow">Смотреть букет →</span>
+        </a>
+        <a class="quick-pick-card" href="/bukety-iz-roz/75-roz/">
+          <span class="quick-pick-num">75</span>
+          <p>Свадьба, юбилей, торжество</p>
+          <span class="quick-pick-arrow">Смотреть букет →</span>
+        </a>
+        <a class="quick-pick-card" href="/bukety-iz-roz/101-roza/">
+          <span class="quick-pick-num">101</span>
+          <p>Самый масштабный жест</p>
+          <span class="quick-pick-arrow">Смотреть букет →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
     <div class="container">
       <div class="section-head">
         <div>
@@ -142,6 +201,13 @@ const itemList = {
       </div>
     </div>
   </section>
+
+  <!-- Декоративный разделитель (можно удалить) -->
+  <div class="container" aria-hidden="true">
+    <p class="ornament-divider">
+      <svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M13 2c3 2 5 5 5 8 0 3-2 6-5 6s-5-3-5-6c0-3 2-6 5-8z"/><path d="M13 16V7M3 9h5M18 9h5"/></svg>
+    </p>
+  </div>
 
   <section class="section section-soft">
     <div class="container">
