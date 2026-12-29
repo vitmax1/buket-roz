@@ -403,7 +403,7 @@ img {
 .hero-caption::before {
   content: '';
   width: 24px;
-  height: 1px;
+  height: 3px;
   background: var(--rose);
   flex: none;
 }
@@ -666,6 +666,7 @@ img {
 .post-meta {
   color: var(--muted);
   font-size: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 /* Contact */
