@@ -1,9 +1,11 @@
 ---
 import { site } from '../data/site';
+
+const telegramHref = site.telegramBot || site.telegram;
 ---
 
 <div class="messenger-row">
-  <a class="btn btn-primary" href={site.telegram} target="_blank" rel="noopener noreferrer">✈ Написать в Telegram</a>
+  <a class="btn btn-primary" href={telegramHref} target="_blank" rel="noopener noreferrer">✈ Написать в Telegram</a>
   <a class="btn btn-outline" href={site.whatsapp} target="_blank" rel="noopener noreferrer">● Написать в WhatsApp</a>
 </div>
 

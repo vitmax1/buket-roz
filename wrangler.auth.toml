@@ -1,3 +1,6 @@
 name = "buket-roz-auth"
 main = "./oauth-proxy/index.js"
 compatibility_date = "2026-12-22"
+# Секреты для /telegram-webhook: BOT_TOKEN и ADMIN_CHAT_ID (ID через запятую)
+# npx wrangler secret put BOT_TOKEN --config wrangler.auth.toml
+# npx wrangler secret put ADMIN_CHAT_ID --config wrangler.auth.toml

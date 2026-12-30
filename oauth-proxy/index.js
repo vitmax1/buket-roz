@@ -4,6 +4,21 @@
 
 const CLIENT_ID = 'Iv23lil9KXYyn6wt44FD';
 
+const BOT_PROMPTS = {
+  '25': 'Здравствуйте! Хочу заказать «Букет из 25 роз». Подскажите, пожалуйста, наличие и стоимость.',
+  '51': 'Здравствуйте! Хочу заказать «Букет из 51 розы». Подскажите, пожалуйста, наличие и стоимость.',
+  '75': 'Здравствуйте! Хочу заказать «Букет из 75 роз». Подскажите, пожалуйста, наличие и стоимость.',
+  '101': 'Здравствуйте! Хочу заказать «Букет из 101 розы». Подскажите, пожалуйста, наличие и стоимость.',
+};
+
+async function botRequest(token, method, body) {
+  return fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
 function html(body) {
   return new Response(body, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
@@ -92,6 +107,48 @@ export default {
 window.opener.postMessage('authorization:github:success:${payload.replace(/"/g, '\\"')}', '*');
 window.close();
 </script></body></html>`);
+    }
+
+    // Вебхук Telegram-бота: клиент пишет боту приватно, заявка уходит
+    // в закрытую служебную группу / двум менеджерам (ADMIN_CHAT_ID через запятую).
+    if (url.pathname === '/telegram-webhook' && request.method === 'POST') {
+      const token = env.BOT_TOKEN;
+      const adminIds = String(env.ADMIN_CHAT_ID ?? '')
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean);
+      if (!token || !adminIds.length) return new Response('Bot not configured', { status: 503 });
+
+      const update = await request.json().catch(() => ({}));
+      const message = update.message;
+      if (!message || !message.text) return new Response('ok');
+
+      const chatId = message.chat.id;
+      const name = [message.from?.first_name, message.from?.last_name]
+        .filter(Boolean)
+        .join(' ') || 'Клиент';
+      const text = message.text.trim();
+
+      if (text.startsWith('/start')) {
+        const code = text.split(/\s+/)[1] ?? '';
+        const prompt = BOT_PROMPTS[code] ||
+          'Здравствуйте! Хочу заказать букет из роз. Подскажите, пожалуйста, наличие и стоимость.';
+        await botRequest(token, 'sendMessage', {
+          chat_id: chatId,
+          text: `Здравствуйте! Напишите, какой букет и когда нужен — передадим флористам.\n\nМожно скопировать готовый текст:\n«${prompt}»`,
+        });
+        return new Response('ok');
+      }
+
+      const notify = `Новая заявка с сайта\nОт: ${name}${chatId < 0 ? '' : ` (${chatId})`}\n\n${text}`;
+      await Promise.all(
+        adminIds.map((id) => botRequest(token, 'sendMessage', { chat_id: id, text: notify })),
+      );
+      await botRequest(token, 'sendMessage', {
+        chat_id: chatId,
+        text: 'Спасибо! Заявка передана флористам, скоро ответим.',
+      });
+      return new Response('ok');
     }
 
     return new Response('Not found', { status: 404 });

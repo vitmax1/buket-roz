@@ -12,7 +12,9 @@ const { data, id } = rose;
 const hasPhoto = data.images?.length > 0;
 const cover = hasPhoto ? data.images[0] : site.ogImage;
 const href = `/bukety-iz-roz/${id}/`;
-const orderHref = `${site.telegram}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать «${data.title}». Подскажите, пожалуйста, наличие и стоимость.`)}`;
+const orderHref = site.telegramBot
+  ? `${site.telegramBot}?start=${data.count}`
+  : `${site.telegram}?text=${encodeURIComponent(`Здравствуйте! Хочу заказать «${data.title}». Подскажите, пожалуйста, наличие и стоимость.`)}`;
 ---
 
 <article class="card">
