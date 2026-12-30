@@ -1043,9 +1043,11 @@ img {
 
 /* Каллиграфический акцент в hero */
 .hero-script {
-  font-family: var(--font-badge);
-  font-size: 1.9rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.5rem;
   line-height: 1;
+  letter-spacing: 0.01em;
   color: var(--rose);
   margin: -6px 0 12px;
 }
