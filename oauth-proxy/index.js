@@ -19,6 +19,25 @@ async function botRequest(token, method, body) {
   });
 }
 
+function orderText(order) {
+  let payment = 'не оплачено';
+  if (order.payment_status === 'оплачено') {
+    payment = `✅ оплачено${order.paid_by ? ` (${order.paid_by})` : ''}`;
+  } else if (order.paid_by) {
+    payment = `💳 не оплачено (${order.paid_by})`;
+  }
+  return `Новая заявка с сайта\nОт: ${order.client_name}${order.chat_id < 0 ? '' : ` (${order.chat_id})`}\nОплата: ${payment}\n\n${order.body}`;
+}
+
+function orderKeyboard(orderId) {
+  return {
+    inline_keyboard: [[
+      { text: '✅ Оплачено', callback_data: `paid:${orderId}` },
+      { text: '💳 Не оплачено', callback_data: `unpaid:${orderId}` },
+    ]],
+  };
+}
+
 function html(body) {
   return new Response(body, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
@@ -120,6 +139,45 @@ window.close();
       if (!token || !adminIds.length) return new Response('Bot not configured', { status: 503 });
 
       const update = await request.json().catch(() => ({}));
+
+      // Нажатие кнопки «Оплачено» / «Не оплачено» менеджером
+      const callback = update.callback_query;
+      if (callback?.data) {
+        const [action, rawId] = callback.data.split(':');
+        const orderId = Number(rawId);
+        const status = action === 'paid' ? 'оплачено' : 'не оплачено';
+        const manager = [callback.from?.first_name, callback.from?.last_name]
+          .filter(Boolean)
+          .join(' ') || 'Менеджер';
+
+        if (env.DB && Number.isInteger(orderId)) {
+          const row = await env.DB.prepare('SELECT * FROM orders WHERE id = ?').bind(orderId).first();
+          if (row) {
+            await env.DB.prepare(
+              "UPDATE orders SET payment_status = ?, paid_by = ?, updated_at = datetime('now') WHERE id = ?",
+            ).bind(status, manager, orderId).run();
+
+            const messages = await env.DB.prepare(
+              'SELECT admin_chat_id, message_id FROM order_messages WHERE order_id = ?',
+            ).bind(orderId).all();
+            const updated = orderText({ ...row, payment_status: status, paid_by: manager });
+            await Promise.all((messages.results ?? []).map((m) =>
+              botRequest(token, 'editMessageText', {
+                chat_id: m.admin_chat_id,
+                message_id: m.message_id,
+                text: updated,
+                reply_markup: orderKeyboard(orderId),
+              }),
+            ));
+          }
+        }
+        await botRequest(token, 'answerCallbackQuery', {
+          callback_query_id: callback.id,
+          text: 'Статус оплаты обновлён',
+        });
+        return new Response('ok');
+      }
+
       const message = update.message;
       if (!message || !message.text) return new Response('ok');
 
@@ -140,10 +198,42 @@ window.close();
         return new Response('ok');
       }
 
-      const notify = `Новая заявка с сайта\nОт: ${name}${chatId < 0 ? '' : ` (${chatId})`}\nОплата: не оплачено\n\n${text}`;
-      await Promise.all(
-        adminIds.map((id) => botRequest(token, 'sendMessage', { chat_id: id, text: notify })),
-      );
+      let orderId = null;
+      if (env.DB) {
+        const inserted = await env.DB.prepare(
+          'INSERT INTO orders (chat_id, client_name, body) VALUES (?, ?, ?)',
+        ).bind(chatId, name, text).run();
+        orderId = inserted.meta?.last_row_id ?? null;
+      }
+
+      const order = {
+        chat_id: chatId,
+        client_name: name,
+        body: text,
+        payment_status: 'не оплачено',
+        paid_by: null,
+      };
+      const notify = orderText(order);
+      const keyboard = orderId ? orderKeyboard(orderId) : undefined;
+
+      const sent = await Promise.all(adminIds.map(async (id) => {
+        const res = await botRequest(token, 'sendMessage', {
+          chat_id: id,
+          text: notify,
+          ...(keyboard ? { reply_markup: keyboard } : {}),
+        });
+        const data = await res.json().catch(() => ({}));
+        return { id, messageId: data.result?.message_id };
+      }));
+
+      if (env.DB && orderId) {
+        await Promise.all(sent.filter((s) => s.messageId).map((s) =>
+          env.DB.prepare(
+            'INSERT INTO order_messages (order_id, admin_chat_id, message_id) VALUES (?, ?, ?)',
+          ).bind(orderId, s.id, s.messageId).run(),
+        ));
+      }
+
       await botRequest(token, 'sendMessage', {
         chat_id: chatId,
         text: 'Спасибо! Заявка передана флористам, скоро ответим.',

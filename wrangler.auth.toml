@@ -4,3 +4,8 @@ compatibility_date = "2026-12-22"
 # Секреты для /telegram-webhook: BOT_TOKEN и ADMIN_CHAT_ID (ID через запятую)
 # npx wrangler secret put BOT_TOKEN --config wrangler.auth.toml
 # npx wrangler secret put ADMIN_CHAT_ID --config wrangler.auth.toml
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cvety-omsk-leads"
+database_id = "0a697f21-6cd9-451e-b7a8-85152b322ec9"
