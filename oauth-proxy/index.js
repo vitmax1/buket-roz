@@ -140,7 +140,7 @@ window.close();
         return new Response('ok');
       }
 
-      const notify = `Новая заявка с сайта\nОт: ${name}${chatId < 0 ? '' : ` (${chatId})`}\n\n${text}`;
+      const notify = `Новая заявка с сайта\nОт: ${name}${chatId < 0 ? '' : ` (${chatId})`}\nОплата: не оплачено\n\n${text}`;
       await Promise.all(
         adminIds.map((id) => botRequest(token, 'sendMessage', { chat_id: id, text: notify })),
       );
