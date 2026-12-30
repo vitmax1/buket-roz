@@ -1,0 +1,33 @@
+---
+import reviewsData from '../data/reviews.json';
+
+interface Props {
+  product?: string;
+  title?: string;
+}
+
+const { product, title = 'Отзывы покупателей' } = Astro.props;
+const reviews = product
+  ? reviewsData.filter((review) => review.product === product)
+  : reviewsData;
+---
+
+<section class="section reviews-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Отзывы</p>
+        <h2>{title}</h2>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      {reviews.map((review) => (
+        <figure class="review-card">
+          <div class="review-stars" aria-label={`Оценка ${review.rating} из 5`}>{'★'.repeat(review.rating)}</div>
+          <blockquote class="review-text">{review.text}</blockquote>
+          <figcaption class="review-author">{review.author}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

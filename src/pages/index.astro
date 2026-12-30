@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import RoseCard from '../components/RoseCard.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
+import Reviews from '../components/Reviews.astro';
 import { absoluteUrl, site } from '../data/site';
 import {
   buildVariants,
@@ -210,6 +211,8 @@ const itemList = {
       </div>
     </div>
   </section>
+
+  <Reviews title="Что говорят покупатели о букете из 101 розы" />
 
   <!-- Декоративный разделитель (можно удалить) -->
   <div class="container" aria-hidden="true">

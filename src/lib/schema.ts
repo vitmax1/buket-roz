@@ -1,5 +1,39 @@
 import type { CollectionEntry } from 'astro:content';
 import { absoluteUrl, site } from '../data/site';
+import reviewsData from '../data/reviews.json';
+
+export function productReviews(product: string) {
+  return reviewsData.filter((review) => review.product === product);
+}
+
+export function aggregateRatingSchema(product: string) {
+  const reviews = productReviews(product);
+  if (!reviews.length) return undefined;
+  const avg = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+  return {
+    '@type': 'AggregateRating',
+    ratingValue: Number(avg.toFixed(1)),
+    reviewCount: reviews.length,
+    bestRating: 5,
+    worstRating: 1,
+  };
+}
+
+export function reviewsSchema(product: string) {
+  return productReviews(product).map((review) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Review',
+    itemReviewed: { '@id': `${site.url}/bukety-iz-roz/${product}/#product` },
+    author: { '@type': 'Person', name: review.author },
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: review.rating,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    reviewBody: review.text,
+  }));
+}
 
 type Crumb = { name: string; url: string };
 
@@ -20,10 +54,12 @@ export function productSchema(rose: CollectionEntry<'roseCounts'>, image = site.
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': `${site.url}/bukety-iz-roz/${rose.id}/#product`,
     name: rose.data.title,
     description: rose.data.seoDescription,
     image: absoluteUrl(image),
     brand: { '@type': 'Brand', name: site.name },
+    aggregateRating: aggregateRatingSchema(rose.id),
     offers: {
       '@type': 'Offer',
       price: rose.data.price,
