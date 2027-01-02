@@ -1,0 +1,8 @@
+---
+import RoseColorPage from '../../../components/RoseColorPage.astro';
+import { getShade } from '../../../data/rose-shades';
+
+const shade = getShade('rozovye-rozy')!;
+---
+
+<RoseColorPage shade={shade} />

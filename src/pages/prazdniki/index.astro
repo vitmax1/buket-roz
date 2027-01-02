@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { landingsByGroup } from '../../data/rose-landings';
+import { breadcrumbs } from '../../lib/schema';
+
+const landings = landingsByGroup('prazdnik');
+const crumbs = breadcrumbs([
+  { name: 'Главная', url: '/' },
+  { name: 'Букеты из роз', url: '/bukety-iz-roz/' },
+  { name: 'Праздники', url: '/prazdniki/' },
+]);
+---
+
+<Base
+  title="Розы на праздники в Омске — 14 февраля, 8 марта, 1 сентября, Новый год"
+  description="Купить розы на праздники в Омске: 14 февраля, 8 марта, 1 сентября и Новый год. Букеты из эквадорских роз от 4 750 ₽, пачки оптом, доставка по Омску."
+  schema={[crumbs]}
+>
+  <div class="container breadcrumbs">
+    <a href="/">Главная</a><span>/</span><a href="/bukety-iz-roz/">Букеты из роз</a><span>/</span>Праздники
+  </div>
+  <div class="container page-intro">
+    <h1>Розы на праздники в Омске</h1>
+    <p>К праздникам спрос на розы вырастает, поэтому лучше выбрать формат и оттенок заранее. Здесь собраны букеты и пачки роз к каждой дате — с ценами и условиями доставки.</p>
+  </div>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="grid grid-3">
+        {landings.map((item) => (
+          <a class="card category-card" href={`/prazdniki/${item.slug}/`}>
+            <span class="post-meta">Розы в Омске</span>
+            <h3>{item.name}</h3>
+            <p>{item.intro}</p>
+          </a>
+        ))}
+      </div>
+      <p class="spaced-top"><a class="text-link" href="/povody/">Розы по поводам →</a> · <a class="text-link" href="/opt/">Пачки роз оптом →</a></p>
+    </div>
+  </section>
+</Base>

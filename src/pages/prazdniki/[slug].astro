@@ -1,0 +1,19 @@
+---
+import RoseLanding from '../../components/RoseLanding.astro';
+import { landingsByGroup, type RoseLanding as RoseLandingData } from '../../data/rose-landings';
+
+export function getStaticPaths() {
+  return landingsByGroup('prazdnik').map((landing) => ({
+    params: { slug: landing.slug },
+    props: { landing },
+  }));
+}
+
+interface Props {
+  landing: RoseLandingData;
+}
+
+const { landing } = Astro.props;
+---
+
+<RoseLanding landing={landing} />

@@ -1,0 +1,119 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { formatPrice, site } from '../data/site';
+import { landingsByGroup, type RoseLanding as RoseLandingData } from '../data/rose-landings';
+import { breadcrumbs, faqSchema } from '../lib/schema';
+
+interface Props {
+  landing: RoseLandingData;
+}
+
+const { landing } = Astro.props;
+const roses: CollectionEntry<'roseCounts'>[] = await getCollection('roseCounts');
+const byCount = new Map(roses.map((rose) => [rose.data.count, rose]));
+const recommended = landing.recommended
+  .map((count) => byCount.get(count))
+  .filter((rose): rose is CollectionEntry<'roseCounts'> => Boolean(rose));
+const fromPrice = Math.min(...recommended.map((rose) => rose.data.price));
+
+const hubUrl = landing.group === 'povod' ? '/povody/' : '/prazdniki/';
+const hubName = landing.group === 'povod' ? 'Поводы' : 'Праздники';
+const siblings = landingsByGroup(landing.group).filter((item) => item.slug !== landing.slug);
+
+const crumbs = breadcrumbs([
+  { name: 'Главная', url: '/' },
+  { name: 'Букеты из роз', url: '/bukety-iz-roz/' },
+  { name: hubName, url: hubUrl },
+  { name: landing.name, url: `${hubUrl}${landing.slug}/` },
+]);
+---
+
+<Base
+  title={landing.seoTitle}
+  description={landing.description}
+  image={landing.image}
+  imageAlt={landing.imageAlt}
+  schema={[faqSchema(landing.faq), crumbs]}
+>
+  <div class="container breadcrumbs">
+    <a href="/">Главная</a><span>/</span><a href="/bukety-iz-roz/">Букеты из роз</a><span>/</span><a href={hubUrl}>{hubName}</a><span>/</span>{landing.name}
+  </div>
+
+  <div class="container detail">
+    <div class="detail-grid">
+      <div class="detail-media">
+        <ResponsiveImage
+          src={landing.image}
+          alt={landing.imageAlt}
+          sizes="(max-width: 900px) calc(100vw - 40px), 568px"
+          mobileSizes="(max-width: 620px) calc(100vw - 40px), calc((100vw - 64px) / 2)"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">{hubName}</p>
+        <h1>{landing.h1}</h1>
+        <p class="lead lead-muted">{landing.intro}</p>
+        <p class="price">от {formatPrice(fromPrice)}</p>
+        <div class="btn-row btn-row--order">
+          <a class="btn btn-primary" data-goal="order_click" href={site.telegramBot || site.telegram} target="_blank" rel="noopener noreferrer">Заказать букет</a>
+          <a class="btn btn-outline" data-goal="whatsapp_click" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+        </div>
+        <p class="form-hint">Доставка по Омску в течение 1,5 часов · Самовывоз бесплатно</p>
+
+        <h2 class="h-sub">Какой формат выбрать</h2>
+        <p>{landing.advice}</p>
+        <ul class="detail-list">
+          {recommended.map((rose) => (
+            <li>
+              <a href={`/bukety-iz-roz/${rose.id}/`}>{rose.data.title}</a> — {formatPrice(rose.data.price)}
+            </li>
+          ))}
+        </ul>
+        <p>{landing.extra}</p>
+
+        <section class="faq-section">
+          <h2 class="h-faq">Частые вопросы</h2>
+          <div class="prose">
+            {landing.faq.map((item) => (
+              <div class="faq-item">
+                <h3 class="faq-question">{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <hr class="soft-hr" />
+        <p>
+          <a class="text-link" href={hubUrl}>← Все {landing.group === 'povod' ? 'поводы' : 'праздники'}</a>
+          · <a class="text-link" href="/bukety-iz-roz/">Букеты из роз</a>
+          · <a class="text-link" href="/opt/">Пачки роз оптом</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{hubName}</p>
+          <h2>Другие {landing.group === 'povod' ? 'поводы' : 'праздники'}</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {siblings.map((item) => (
+          <a class="card category-card" href={`${hubUrl}${item.slug}/`}>
+            <span class="post-meta">Розы в Омске</span>
+            <h3>{item.name}</h3>
+            <p>{item.intro}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
