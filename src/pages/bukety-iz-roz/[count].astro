@@ -62,8 +62,8 @@ const others = allRoses
           {data.oldPrice && <span class="old-price">{formatPrice(data.oldPrice)}</span>}
         </p>
         <div class="btn-row btn-row--order">
-          <a class="btn btn-primary" href={orderHref} target="_blank" rel="noopener noreferrer">Заказать букет</a>
-          <a class="btn btn-outline" href={site.telegramBot || site.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          <a class="btn btn-primary" data-goal="order_click" href={orderHref} target="_blank" rel="noopener noreferrer">Заказать букет</a>
+          <a class="btn btn-outline" data-goal="telegram_click" href={site.telegramBot || site.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
         </div>
         <p class="form-hint">Доставка по Омску в течение 1,5 часов · Самовывоз бесплатно</p>
 

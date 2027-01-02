@@ -42,7 +42,7 @@ const orderHref = site.telegramBot
         {formatPrice(data.price)}
         {data.oldPrice && <span class="old-price">{formatPrice(data.oldPrice)}</span>}
       </span>
-      <a class="btn btn-primary btn-small" href={orderHref} target="_blank" rel="noopener noreferrer">Заказать</a>
+      <a class="btn btn-primary btn-small" data-goal="order_click" href={orderHref} target="_blank" rel="noopener noreferrer">Заказать</a>
     </div>
   </div>
 </article>

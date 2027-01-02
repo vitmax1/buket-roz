@@ -25,9 +25,9 @@ const year = new Date().getFullYear();
       <div>
         <h3>Связаться</h3>
         <ul>
-          <li><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
-          <li><a href={site.telegramBot || site.telegram}>Telegram</a></li>
-          <li><a href={site.whatsapp}>WhatsApp</a></li>
+          <li><a data-goal="phone_click" href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+          <li><a data-goal="telegram_click" href={site.telegramBot || site.telegram}>Telegram</a></li>
+          <li><a data-goal="whatsapp_click" href={site.whatsapp}>WhatsApp</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
       </div>
