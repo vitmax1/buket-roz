@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { formatPrice, site } from '../../data/site';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
+
+const packPrice = 4750;
+const cover = '/images/uploads/25roses.jpg';
+const telegramHref = site.telegramBot || site.telegram;
+
+const crumbs = breadcrumbs([
+  { name: 'Главная', url: '/' },
+  { name: 'Букеты из роз', url: '/bukety-iz-roz/' },
+  { name: 'Пачки роз оптом', url: '/opt/' },
+]);
+
+const faq = [
+  {
+    question: 'Сколько роз в одной пачке?',
+    answer: 'В пачке ровно 25 свежих эквадорских роз — это наш базовый формат, из которого мы собираем букеты из 25, 51, 75 и 101 розы.',
+  },
+  {
+    question: 'Сколько стоит пачка роз в Омске?',
+    answer: `Пачка из 25 роз стоит ${formatPrice(packPrice)} (190 ₽ за розу). Доставка по Омску от 500 ₽, самовывоз бесплатно.`,
+  },
+  {
+    question: 'Можно ли купить пачки роз оптом в Омске?',
+    answer: 'Да, отпускаем пачки по 25 роз оптом — для оформления, подарков или перепродажи. Количество пачек и оттенок уточните при заказе в Telegram, WhatsApp или по телефону.',
+  },
+  {
+    question: 'Чем пачка отличается от букета из 25 роз?',
+    answer: `Пачка — это 25 роз без сборки и упаковки букета. Букет из 25 роз собран и оформлен, цена та же: ${formatPrice(packPrice)}.`,
+  },
+  {
+    question: 'Каких оттенков бывают пачки роз?',
+    answer: 'Красные, розовые, белые и шампань. Можно заказать пачки одного оттенка или микс — уточните пожелание при заказе.',
+  },
+];
+---
+
+<Base
+  title="Пачки роз оптом в Омске — купить пачку из 25 роз"
+  description="Купить пачку роз оптом в Омске: 25 эквадорских роз за 4 750 ₽ (190 ₽ за розу). Оттенки на выбор, доставка за 1,5 часа, самовывоз бесплатно."
+  image={cover}
+  imageAlt="Пачка из 25 эквадорских роз"
+  schema={[faqSchema(faq), crumbs]}
+>
+  <div class="container breadcrumbs">
+    <a href="/">Главная</a><span>/</span><a href="/bukety-iz-roz/">Букеты из роз</a><span>/</span>Пачки роз оптом
+  </div>
+
+  <div class="container detail">
+    <div class="detail-grid">
+      <div class="detail-media">
+        <ResponsiveImage
+          src={cover}
+          alt="Пачка из 25 эквадорских роз в Омске"
+          sizes="(max-width: 900px) calc(100vw - 40px), 568px"
+          mobileSizes="(max-width: 620px) calc(100vw - 40px), calc((100vw - 64px) / 2)"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">Опт пачками</p>
+        <h1>Пачки роз оптом в Омске</h1>
+        <p class="lead lead-muted">
+          Одна пачка — ровно 25 свежих эквадорских роз. Отпускаем пачками для оформления, подарков и перепродажи, а также собираем из них букеты из 25, 51, 75 и 101 розы.
+        </p>
+        <p class="price">{formatPrice(packPrice)} <span class="post-meta">за пачку 25 роз · 190 ₽ за розу</span></p>
+        <div class="btn-row btn-row--order">
+          <a class="btn btn-primary" data-goal="order_click" href={telegramHref} target="_blank" rel="noopener noreferrer">Заказать пачку</a>
+          <a class="btn btn-outline" data-goal="whatsapp_click" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+        </div>
+        <p class="form-hint">Доставка по Омску от 500 ₽ за 1,5 часа · Самовывоз бесплатно</p>
+
+        <h2 class="h-sub">Что входит в пачку</h2>
+        <ul class="detail-list">
+          <li>25 свежих эквадорских роз со стеблем 40–50 см</li>
+          <li>Оттенки: красные, розовые, белые, шампань или микс</li>
+          <li>Без сборки и упаковки букета — либо оформим <a href="/bukety-iz-roz/25-roz/">букет из 25 роз</a> за ту же цену</li>
+        </ul>
+        <p><strong>Объём и условия:</strong> количество пачек и нужные оттенки уточняйте при заказе — напишите в Telegram, WhatsApp или позвоните по номеру <a class="text-link" data-goal="phone_click" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
+
+        <section class="faq-section">
+          <h2 class="h-faq">Частые вопросы</h2>
+          <div class="prose">
+            {faq.map((item) => (
+              <div class="faq-item">
+                <h3 class="faq-question">{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <hr class="soft-hr" />
+        <p><a class="text-link" href="/bukety-iz-roz/">← Все букеты из роз</a></p>
+      </div>
+    </div>
+  </div>
+</Base>
